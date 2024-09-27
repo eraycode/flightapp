@@ -2,32 +2,29 @@ namespace CA;
 
 public class Flight
 {
-    // relational properties
-    public int FlightId { get; set; }
-    public int DestinationAirportId { get; set; }
-    public int DepartureAirportId { get; set; }
-    public int PilotId { get; set; }
-    
-    // class properties
-    public DateTime DepartureDate { get; set; }
-    public decimal Duration { get; set; }
-    public FlightType Type { get; set; }
-    
-    public Flight() {}
+    // relatie properties
+    public string FlightId { get; private set; }
+    public List<Airport> Airports { get; private set; } = new List<Airport>();
+    public Pilot Pilot { get; private set; }
 
-    public Flight(int flightId, int destinationAirportId, int departureAirportId, int pilotId, DateTime departureDate, decimal duration, FlightType type)
+    // class properties
+    public DateTime DepartureDate { get; private set; }
+    public double Duration { get; private set; }
+    public FlightType Type { get; private set; }
+
+    public Flight(string flightId, Pilot pilot, DateTime departureDate, double duration, FlightType type)
     {
         FlightId = flightId;
-        DestinationAirportId = destinationAirportId;
-        DepartureAirportId = departureAirportId;
-        PilotId = pilotId;
+        Pilot = pilot;
         DepartureDate = departureDate;
         Duration = duration;
         Type = type;
     }
 
-    public override string ToString()
-    {
-        return $"FlightId: {FlightId}\nDestinationAirportId: {DestinationAirportId}\nDepartureAirportId: {DepartureAirportId}\nPilotId: {PilotId}\nDepartureDate: {DepartureDate}\nDuration: {Duration}\nType: {Type}";
-    }
+   public override string ToString()
+{
+    string stopsAt = Airports.Count > 2 ? $" {Airports[1].Name} => " : string.Empty;
+    int lastIndex = Airports.Count - 1;
+    return $"Flight {FlightId}\n{Airports[0].Name} => {stopsAt} {Airports[lastIndex].Name}\nDeparts at {DepartureDate}\nDuration: {Duration} hours\nType: {Type}";
+}
 }
