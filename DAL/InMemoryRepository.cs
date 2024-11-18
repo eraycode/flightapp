@@ -1,0 +1,109 @@
+﻿using FlightManagement.BL.Domain;
+
+namespace DAL;
+
+public class InMemoryRepository : IRepository
+{
+    private static List<Airport> _airports = new List<Airport>();
+    private static List<Flight> _flights = new List<Flight>();
+
+    public Flight ReadFlight(int flightID)
+    {
+        return _flights.SingleOrDefault(f => f.FlightId == flightID);
+    }
+
+    public IEnumerable<Flight> ReadAllFlights()
+    {
+        return _flights;
+    }
+
+    public IEnumerable<Flight> ReadFlightsByType(FlightType flightType)
+    {
+        return _flights.Where(f => f.Type == flightType);
+    }
+
+    public void CreateFlight(Flight flight)
+    {
+        if (_flights.Count == 0 || _flights == null)
+            flight.FlightId = 1;
+        else
+            flight.FlightId = _flights.Count + 1;
+        _flights.Add(flight);
+    }
+
+    public Airport ReadAirport(int airportId)
+    {
+        return _airports.SingleOrDefault(a => a.AirportId == airportId);
+    }
+
+    public IEnumerable<Airport> ReadAllAirports()
+    {
+        return _airports;
+    }
+
+    public IEnumerable<Airport> ReadAirportsByCountry(string country)
+    {
+        return _airports.Where(a => a.Country == country);
+    }
+
+    public void CreateAirport(Airport airport)
+    {
+        if (_airports.Count == 0 || _airports == null)
+            airport.AirportId = 1;
+        else
+            airport.AirportId = _airports.Count + 1;
+        _airports.Add(airport);
+    }
+
+    public static void Seed()
+    {
+        // Test data + id's geinitialiseerd
+        Pilot pilot1 = new Pilot(1, "Eray Zati", 19, 100);
+        Pilot pilot2 = new Pilot(2, "Brad Pitt", 28, 800);
+        Pilot pilot3 = new Pilot(3, "Arda Güler", 19, 400);
+
+        Airport ap1 = new Airport("Brussels Airport", 1, "Belgium", "BRU");
+        Airport ap2 = new Airport("Istanbul Airport", 2, "Turkey", "IGA");
+        Airport ap3 = new Airport("Dubai Airport", 3, "United Arab Emirates", "DXB");
+        Airport ap4 = new Airport("Antwerpen Airport", 4, "Belgium", "ANR");
+
+        Flight flight1 = new Flight(1, pilot3, new DateTime(2024, 9, 26, 8, 0, 0), 1.5, FlightType.Domestic);
+        Flight flight2 = new Flight(2, pilot2, new DateTime(2024, 9, 27, 9, 0, 0), 2.5, FlightType.International);
+        Flight flight3 = new Flight(3, pilot1, new DateTime(2024, 9, 28, 10, 0, 0), 3.5, FlightType.Private);
+        Flight flight4 = new Flight(4, pilot2, new DateTime(2024, 9, 28, 11, 0, 0), 3.5, FlightType.International);
+
+
+        // Objectrelaties
+        flight1.Airports.Add(ap1);
+        flight1.Airports.Add(ap4);
+        ap1.Flights.Add(flight1);
+        ap4.Flights.Add(flight1);
+
+        flight2.Airports.Add(ap3);
+        flight2.Airports.Add(ap2);
+        ap3.Flights.Add(flight1);
+        ap2.Flights.Add(flight1);
+
+        flight3.Airports.Add(ap1);
+        flight3.Airports.Add(ap3);
+        ap1.Flights.Add(flight1);
+        ap3.Flights.Add(flight1);
+
+        flight4.Airports.Add(ap4);
+        flight4.Airports.Add(ap2);
+        ap4.Flights.Add(flight1);
+        ap2.Flights.Add(flight1);
+
+
+        // Lijst vullen
+        _airports.Add(ap1);
+        _airports.Add(ap2);
+        _airports.Add(ap3);
+        _airports.Add(ap4);
+
+        _flights.Add(flight1);
+        _flights.Add(flight2);
+        _flights.Add(flight3);
+        _flights.Add(flight4);
+    }
+}

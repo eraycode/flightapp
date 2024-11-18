@@ -1,8 +1,8 @@
-namespace CA;
+namespace FlightManagement.BL.Domain;
 
 public class Pilot
 {
-    public int PilotId { get; private set; }
+    public int PilotId { get; set; }
     public string Name { get; private set; }
     public int Age { get; private set; }
     public decimal? FlightHours { get; private set; }

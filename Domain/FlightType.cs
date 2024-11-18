@@ -1,4 +1,4 @@
-namespace CA;
+namespace FlightManagement.BL.Domain;
 
 public enum FlightType
 {
