@@ -7,9 +7,9 @@ public class InMemoryRepository : IRepository
     private static List<Airport> _airports = new List<Airport>();
     private static List<Flight> _flights = new List<Flight>();
 
-    public Flight ReadFlight(int flightID)
+    public Flight ReadFlight(int flightId)
     {
-        return _flights.SingleOrDefault(f => f.FlightId == flightID);
+        return _flights.SingleOrDefault(f => f.FlightId == flightId);
     }
 
     public IEnumerable<Flight> ReadAllFlights()
@@ -73,22 +73,37 @@ public class InMemoryRepository : IRepository
         Flight flight4 = new Flight(4, pilot2, new DateTime(2024, 9, 28, 11, 0, 0), 3.5, FlightType.International);
 
 
-        // Objectrelaties
+        // Brussels -> Antwerp
+        // 26/09/2024 08:00
+        // 1.5 hours
+        // Domestic
         flight1.Airports.Add(ap1);
         flight1.Airports.Add(ap4);
         ap1.Flights.Add(flight1);
         ap4.Flights.Add(flight1);
 
+        // Dubai -> Istanbul
+        // 27/09/2024 09:00
+        // 2.5 hours
+        // International
         flight2.Airports.Add(ap3);
         flight2.Airports.Add(ap2);
         ap3.Flights.Add(flight1);
         ap2.Flights.Add(flight1);
 
+        // Brussels -> Dubai
+        // 28/09/2024 10:00
+        // 3.5 hours
+        // Private
         flight3.Airports.Add(ap1);
         flight3.Airports.Add(ap3);
         ap1.Flights.Add(flight1);
         ap3.Flights.Add(flight1);
 
+        // Antwerp -> Istanbul
+        // 28/09/2024 11:00
+        // 3.5 hours
+        // International
         flight4.Airports.Add(ap4);
         flight4.Airports.Add(ap2);
         ap4.Flights.Add(flight1);

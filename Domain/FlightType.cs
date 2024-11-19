@@ -2,7 +2,7 @@ namespace FlightManagement.BL.Domain;
 
 public enum FlightType
 {
-    International,
+    International, //default in applicatie 
     Domestic,
     Private
 }
