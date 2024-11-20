@@ -106,8 +106,8 @@ public class ConsoleUi
             Console.WriteLine("-------------");
         }
     }
-
-    private void ShowFlightsByTypeAndOrDate()
+    
+    public void ShowFlightsByTypeAndOrDate()
     {
         Console.WriteLine("Enter type (Domestic, International, Private) or leave blank: ");
         string typeInput = Console.ReadLine();
@@ -116,7 +116,7 @@ public class ConsoleUi
 
         if (!string.IsNullOrEmpty(typeInput))
         {
-            if (Enum.TryParse<FlightType>(typeInput, true, out FlightType parsedType))
+            if (Enum.TryParse(typeInput, true, out FlightType parsedType))
             {
                 type = parsedType;
             }
@@ -139,33 +139,34 @@ public class ConsoleUi
             }
             else
             {
-                Console.WriteLine("Invalid date format. Please enter a valid date (yyyy-MM-dd).");
+                Console.WriteLine("Invalid date format.");
                 return;
             }
         }
 
-        Console.WriteLine("Flights:");
-        Console.WriteLine("========");
-        var flights = _flightManager.GetAllFlights().ToList();
-        
-        if (!flights.Any(flight => (!type.HasValue || flight.Type == type.Value) && (!date.HasValue || flight.DepartureDate.Date == date.Value.Date)))
+        if (type == null && date == null)
+        {
+            Console.WriteLine("You must provide at least one search criterion: type or date.");
+            Console.ReadLine();
+            return; 
+        }
+
+        Console.WriteLine("--------");
+        var foundFlights = _flightManager.GetFlightsByTypeAndOrDate(type, date);
+
+        if (!foundFlights.Any())
         {
             Console.WriteLine("No flights found matching the criteria.");
         }
         else
         {
-            foreach (var flight in flights)
+            foreach (var flight in foundFlights)
             {
-                bool matchesType = !type.HasValue || flight.Type == type.Value;
-                bool matchesDate = !date.HasValue || flight.DepartureDate.Date == date.Value.Date;
-
-                if (matchesType && matchesDate)
-                {
-                    Console.WriteLine(flight.ToString());
-                    Console.WriteLine("------------");
-                }
+                Console.WriteLine(flight);
+                Console.WriteLine("------------");
             }
         }
-
     }
+
+    
 }

@@ -6,10 +6,10 @@ public interface IManager
 {
     Flight GetFlight(int flightId);
     IEnumerable<Flight> GetAllFlights();
-    IEnumerable<Flight> GetFlightsByType(FlightType flightType);
+    IEnumerable<Flight> GetFlightsByTypeAndOrDate(FlightType? flightType, DateTime? date);
     Flight AddFlight(Pilot pilot, DateTime departureDate, double duration, FlightType flightType);
 
-    Airport GetAirport(int airportID);
+    Airport GetAirport(int airportId);
     IEnumerable<Airport> GetAllAirports();
     IEnumerable<Airport> GetAirportsByCountry(string country);
     Airport AddAirport(string name, string country, string location);

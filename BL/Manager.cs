@@ -1,4 +1,4 @@
-﻿using DAL;
+﻿using FlightManagement.DAL;
 using FlightManagement.BL.Domain;
 
 namespace FlightManagement.BL;
@@ -22,9 +22,9 @@ public class Manager : IManager
         return _repo.ReadAllFlights();
     }
     
-    public IEnumerable<Flight> GetFlightsByType(FlightType flightType)
+    public IEnumerable<Flight> GetFlightsByTypeAndOrDate(FlightType? flightType, DateTime? date)
     {
-        return _repo.ReadFlightsByType(flightType);
+        return _repo.ReadFlightsByTypeAndOrDate(flightType, date);
     }
     
     public Flight AddFlight(Pilot pilot, DateTime departureDate, double duration, FlightType flightType)

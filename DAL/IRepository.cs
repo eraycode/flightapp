@@ -1,12 +1,12 @@
 ﻿using FlightManagement.BL.Domain;
 
-namespace DAL;
+namespace FlightManagement.DAL;
 
 public interface IRepository
 {
     Flight ReadFlight(int flightID);
     IEnumerable<Flight> ReadAllFlights();
-    IEnumerable<Flight> ReadFlightsByType(FlightType flightType);
+    IEnumerable<Flight> ReadFlightsByTypeAndOrDate(FlightType? flightType, DateTime? date);
     void CreateFlight(Flight flight);
     
     Airport ReadAirport(int airportID);

@@ -1,6 +1,6 @@
 ﻿using FlightManagement.BL.Domain;
 
-namespace DAL;
+namespace FlightManagement.DAL;
 
 public class InMemoryRepository : IRepository
 {
@@ -16,10 +16,17 @@ public class InMemoryRepository : IRepository
     {
         return _flights;
     }
-
-    public IEnumerable<Flight> ReadFlightsByType(FlightType flightType)
+    
+    public IEnumerable<Flight> ReadFlightsByTypeAndOrDate(FlightType? flightType, DateTime? dateTime)
     {
-        return _flights.Where(f => f.Type == flightType);
+        if (flightType == null && dateTime == null)
+            return null;
+        if (flightType != null && dateTime == null)
+            return _flights.Where(f => f.Type == flightType);
+        if (flightType == null) 
+            return _flights.Where(f => f.DepartureDate.Date == dateTime.Value.Date);
+        
+        return _flights.Where(f => f.Type == flightType && f.DepartureDate == dateTime);
     }
 
     public void CreateFlight(Flight flight)
@@ -67,10 +74,10 @@ public class InMemoryRepository : IRepository
         Airport ap3 = new Airport("Dubai Airport", 3, "United Arab Emirates", "DXB");
         Airport ap4 = new Airport("Antwerpen Airport", 4, "Belgium", "ANR");
 
-        Flight flight1 = new Flight(1, pilot3, new DateTime(2024, 9, 26, 8, 0, 0), 1.5, FlightType.Domestic);
-        Flight flight2 = new Flight(2, pilot2, new DateTime(2024, 9, 27, 9, 0, 0), 2.5, FlightType.International);
-        Flight flight3 = new Flight(3, pilot1, new DateTime(2024, 9, 28, 10, 0, 0), 3.5, FlightType.Private);
-        Flight flight4 = new Flight(4, pilot2, new DateTime(2024, 9, 28, 11, 0, 0), 3.5, FlightType.International);
+        Flight flight1 = new Flight(1, pilot3, new DateTime(2024, 9, 26, 0, 0, 0), 1.5, FlightType.Domestic);
+        Flight flight2 = new Flight(2, pilot2, new DateTime(2024, 9, 27, 0, 0, 0), 2.5, FlightType.International);
+        Flight flight3 = new Flight(3, pilot1, new DateTime(2024, 9, 28, 00, 0, 0), 3.5, FlightType.Private);
+        Flight flight4 = new Flight(4, pilot2, new DateTime(2024, 9, 28, 0, 0, 0), 3.5, FlightType.International);
 
 
         // Brussels -> Antwerp

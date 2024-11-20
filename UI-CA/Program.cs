@@ -1,4 +1,4 @@
-﻿using DAL;
+﻿using FlightManagement.DAL;
 using FlightManagement.BL;
 
 namespace FlightManagement.UI_CA;
