@@ -1,5 +1,8 @@
+using System.ComponentModel.DataAnnotations;
 using FlightManagement.BL;
 using FlightManagement.BL.Domain;
+using FlightManagement.DAL;
+
 namespace FlightManagement.UI_CA;
 
 public class ConsoleUi
@@ -15,42 +18,72 @@ public class ConsoleUi
     {
         while (true)
         {
-            Console.Clear();
-            Console.WriteLine("What would you like to do?");
-            Console.WriteLine("==========================");
-            Console.WriteLine("0) Quit");
-            Console.WriteLine("1) Show all airports"); // eerste type
-            Console.WriteLine("2) Show all airports by country" ); // tweede type met criterium van string Country
-            Console.WriteLine("3) Show all flights"); // tweede type
-            Console.WriteLine("4) Show flights by type and/or date"); // tweede type met criterium van type Enum (FlightType) en/of DateTime (DepartureDate)
-            Console.Write("Choice (0-4): ");
-
-            string choice = Console.ReadLine();
-
-            switch (choice)
+            try
             {
-                case "0":
-                    return;
-                case "1":
-                    ShowAllAirports();
-                    break;
-                case "2":
-                    FilterAirportsByCountry();
-                    break;
-                case "3":
-                    ShowAllFlights();
-                    break;
-                case "4":
-                    ShowFlightsByTypeAndOrDate();
-                    break;
-                default:
-                    Console.WriteLine("Invalid choice. Please try again.");
-                    break;
+                int choice = ShowMenu();
+
+                switch (choice)
+                {
+                    case 0:
+                        return;
+                    case 1:
+                        ShowAllAirports();
+                        break;
+                    case 2:
+                        FilterAirportsByCountry();
+                        break;
+                    case 3:
+                        ShowAllFlights();
+                        break;
+                    case 4:
+                        ShowFlightsByTypeAndOrDate();
+                        break;
+                    case 5:
+                        addFlight();
+                        break;
+                    case 6:
+                        addAirport();
+                        break;
+                    default:
+                        Console.WriteLine("Invalid choice. Please try again.");
+                        break;
+                }
+            }
+            catch (ValidationException ex)
+            {
+                Console.WriteLine($"Validation error: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"An unexpected error occurred: {ex.Message}");
             }
 
             Console.WriteLine("Press any key to continue...");
             Console.ReadKey();
         }
+    }
+    
+    private int ShowMenu()
+    {
+        Console.Clear();
+        Console.WriteLine("What would you like to do?");
+        Console.WriteLine("==========================");
+        Console.WriteLine("0) Quit");
+        Console.WriteLine("1) Show all airports");
+        Console.WriteLine("2) Show all airports by country");
+        Console.WriteLine("3) Show all flights");
+        Console.WriteLine("4) Show flights by type and/or date");
+        Console.WriteLine("5) Add a flight");
+        Console.WriteLine("6) Add an airport");
+        Console.Write("Choice (0-6): ");
+
+        string input = Console.ReadLine();
+        if (!int.TryParse(input, out int choice) || choice < 0 || choice > 6)
+        {
+            throw new ValidationException("Invalid menu choice. Please enter a number between 0 and 6.");
+        }
+
+        return choice;
     }
     
     private void ShowAllAirports()
@@ -168,5 +201,67 @@ public class ConsoleUi
         }
     }
 
-    
+    public void addFlight()
+    {
+        while (true)
+        {
+            try
+            {
+                Console.WriteLine("Enter pilot ID: ");
+                if (!int.TryParse(Console.ReadLine(), out int pilotId) || InMemoryRepository._pilots.All(p => p.PilotId != pilotId))
+                {
+                    Console. WriteLine("Invalid pilot ID. Please enter a valid pilot ID.");
+                    continue;
+                }
+
+                Console.WriteLine("Enter departure date (yyyy-MM-dd): ");
+                DateTime departureDateTime = DateTime.Parse(Console.ReadLine());
+
+                Console.WriteLine("Enter duration (hours): ");
+                double duration = double.Parse(Console.ReadLine());
+
+                Console.WriteLine("Enter flight type (Domestic, International, Private): ");
+                FlightType flightType = (FlightType)Enum.Parse(typeof(FlightType), Console.ReadLine(), true);
+                
+                _flightManager.AddFlight(
+                    InMemoryRepository._pilots.SingleOrDefault(p => p.PilotId == pilotId),
+                    departureDateTime, 
+                    duration, 
+                    flightType);
+                Console.WriteLine("Flight added successfully.");
+                break;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}. Please try again.");
+            }
+        }
+    }
+
+    public void addAirport()
+    {
+        while (true)
+        {
+            try
+            {
+                Console.WriteLine("Enter airport name: ");
+                string name = Console.ReadLine();
+
+                Console.WriteLine("Enter country: ");
+                string country = Console.ReadLine();
+
+                Console.WriteLine("Enter airport code: ");
+                string code = Console.ReadLine();
+
+
+                _flightManager.AddAirport(name, country, code);
+                Console.WriteLine("Airport added successfully.");
+                break;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}. Please try again.");
+            }
+        }
+    }
 }

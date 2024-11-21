@@ -1,4 +1,5 @@
-﻿using FlightManagement.DAL;
+﻿using System.ComponentModel.DataAnnotations;
+using FlightManagement.DAL;
 using FlightManagement.BL.Domain;
 
 namespace FlightManagement.BL;
@@ -27,9 +28,11 @@ public class Manager : IManager
         return _repo.ReadFlightsByTypeAndOrDate(flightType, date);
     }
     
-    public Flight AddFlight(Pilot pilot, DateTime departureDate, double duration, FlightType flightType)
+    public Flight AddFlight(Pilot pilot, DateTime departureDateTime, double duration, FlightType flightType)
     {
-        Flight flight = new Flight(0, pilot, departureDate, duration, flightType);
+        Flight flight = new Flight(0, pilot, departureDateTime, duration, flightType);
+        this.Validate(flight);
+        Console.WriteLine("adding flight");
         _repo.CreateFlight(flight);
         return flight;
     }
@@ -49,10 +52,21 @@ public class Manager : IManager
         return _repo.ReadAirportsByCountry(country);
     }
     
-    public Airport AddAirport(string name, string country, string location)
+    public Airport AddAirport(string name, string country, string code)
     {
-        Airport airport = new Airport(name, 0, country, location);
+        Airport airport = new Airport(name, 0, country, code);
+        this.Validate(airport);
         _repo.CreateAirport(airport);
         return airport;
+    }
+    
+    private void Validate(Flight flight)
+    {
+      Validator.ValidateObject(flight, new ValidationContext(flight), true);
+    }
+    
+    private void Validate(Airport airport)
+    {
+        Validator.ValidateObject(airport, new ValidationContext(airport), true);
     }
 }

@@ -4,8 +4,9 @@ namespace FlightManagement.DAL;
 
 public class InMemoryRepository : IRepository
 {
-    private static List<Airport> _airports = new List<Airport>();
-    private static List<Flight> _flights = new List<Flight>();
+    public static List<Airport> _airports = new List<Airport>();
+    public static List<Flight> _flights = new List<Flight>();
+    public static List<Pilot> _pilots = new List<Pilot>();
 
     public Flight ReadFlight(int flightId)
     {
@@ -24,9 +25,9 @@ public class InMemoryRepository : IRepository
         if (flightType != null && dateTime == null)
             return _flights.Where(f => f.Type == flightType);
         if (flightType == null) 
-            return _flights.Where(f => f.DepartureDate.Date == dateTime.Value.Date);
+            return _flights.Where(f => f.DepartureDateTime.Date == dateTime.Value.Date);
         
-        return _flights.Where(f => f.Type == flightType && f.DepartureDate == dateTime);
+        return _flights.Where(f => f.Type == flightType && f.DepartureDateTime == dateTime);
     }
 
     public void CreateFlight(Flight flight)
@@ -78,8 +79,10 @@ public class InMemoryRepository : IRepository
         Flight flight2 = new Flight(2, pilot2, new DateTime(2024, 9, 27, 0, 0, 0), 2.5, FlightType.International);
         Flight flight3 = new Flight(3, pilot1, new DateTime(2024, 9, 28, 00, 0, 0), 3.5, FlightType.Private);
         Flight flight4 = new Flight(4, pilot2, new DateTime(2024, 9, 28, 0, 0, 0), 3.5, FlightType.International);
-
-
+        
+        // Test validatie
+        Flight flight5 = new Flight(5, pilot1, new DateTime(2023, 9, 29, 0, 0, 0), 0, FlightType.Domestic);
+        
         // Brussels -> Antwerp
         // 26/09/2024 08:00
         // 1.5 hours
@@ -122,10 +125,16 @@ public class InMemoryRepository : IRepository
         _airports.Add(ap2);
         _airports.Add(ap3);
         _airports.Add(ap4);
-
+            
+        /*
         _flights.Add(flight1);
         _flights.Add(flight2);
         _flights.Add(flight3);
         _flights.Add(flight4);
+        */
+        _pilots.Add(pilot1);
+        _pilots.Add(pilot2);
+        _pilots.Add(pilot3);
+        
     }
 }
