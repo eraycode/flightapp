@@ -217,8 +217,13 @@ public class ConsoleUi
                 Console.WriteLine("Enter departure date (yyyy-MM-dd): ");
                 DateTime departureDateTime = DateTime.Parse(Console.ReadLine());
 
-                Console.WriteLine("Enter duration (hours): ");
-                double duration = double.Parse(Console.ReadLine());
+                Console.WriteLine("Enter duration (hours) with a comma : ");
+                if (!double.TryParse(Console.ReadLine(), out double duration))
+                {
+                    Console.WriteLine("Invalid duration. Please enter a valid number with a comma .");
+                    continue;
+                }
+                Console.WriteLine(duration);
 
                 Console.WriteLine("Enter flight type (Domestic, International, Private): ");
                 FlightType flightType = (FlightType)Enum.Parse(typeof(FlightType), Console.ReadLine(), true);

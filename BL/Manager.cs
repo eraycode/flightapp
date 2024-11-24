@@ -67,6 +67,7 @@ public class Manager : IManager
     
     private void Validate(Airport airport)
     {
+        Console.WriteLine("Validating airport");
         Validator.ValidateObject(airport, new ValidationContext(airport), true);
     }
 }
