@@ -207,6 +207,11 @@ public class ConsoleUi
         {
             try
             {
+                Console.WriteLine("Available Pilots:");
+                foreach (var pilot in InMemoryRepository._pilots)
+                {
+                    Console.WriteLine($"ID: {pilot.PilotId}, Name: {pilot.Name}");
+                }
                 Console.WriteLine("Enter pilot ID: ");
                 if (!int.TryParse(Console.ReadLine(), out int pilotId) || InMemoryRepository._pilots.All(p => p.PilotId != pilotId))
                 {
@@ -214,6 +219,25 @@ public class ConsoleUi
                     continue;
                 }
 
+                Console.WriteLine("Available Airports:");
+                foreach (var airport in _flightManager.GetAllAirports())
+                {
+                    Console.WriteLine($"ID: {airport.AirportId}, Name: {airport.Name}");
+                }
+                Console.WriteLine("Enter the ID of the first airport: ");
+                if (!int.TryParse(Console.ReadLine(), out int airportOneId) || _flightManager.GetAirport(airportOneId) == null)
+                {
+                    Console.WriteLine("Invalid airport ID. Please enter a valid airport ID.");
+                    continue;
+                }
+                Console.WriteLine("Enter the ID of the second airport: ");
+                if (!int.TryParse(Console.ReadLine(), out int airportTwoId) || _flightManager.GetAirport(airportTwoId) == null)
+                {
+                    Console.WriteLine("Invalid airport ID. Please enter a valid airport ID.");
+                    continue;
+                }
+                
+                
                 Console.WriteLine("Enter departure date (yyyy-MM-dd): ");
                 DateTime departureDateTime = DateTime.Parse(Console.ReadLine());
 
@@ -223,8 +247,8 @@ public class ConsoleUi
                     Console.WriteLine("Invalid duration. Please enter a valid number with a comma .");
                     continue;
                 }
-                Console.WriteLine(duration);
 
+                
                 Console.WriteLine("Enter flight type (Domestic, International, Private): ");
                 FlightType flightType = (FlightType)Enum.Parse(typeof(FlightType), Console.ReadLine(), true);
                 
@@ -232,7 +256,10 @@ public class ConsoleUi
                     InMemoryRepository._pilots.SingleOrDefault(p => p.PilotId == pilotId),
                     departureDateTime, 
                     duration, 
-                    flightType);
+                    flightType,
+                    airportOneId,
+                    airportTwoId);
+                
                 Console.WriteLine("Flight added successfully.");
                 break;
             }

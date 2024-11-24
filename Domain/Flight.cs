@@ -5,8 +5,8 @@ public class Flight : IValidatableObject
     // relatie properties
     public int FlightId { get;  set; }
     
-    //[Required(ErrorMessage = "Flight needs at least 2 airports")]
-    //[MinLength(2, ErrorMessage = "Flight needs at least 2 airports")]
+    [Required(ErrorMessage = "Flight needs at least 2 airports")]
+    [MinLength(2, ErrorMessage = "Flight needs at least 2 airports")]
     public IList<Airport> Airports { get; set; } = new List<Airport>();
     
     [Required(ErrorMessage = "Flight needs a pilot")]

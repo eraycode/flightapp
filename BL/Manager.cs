@@ -28,9 +28,11 @@ public class Manager : IManager
         return _repo.ReadFlightsByTypeAndOrDate(flightType, date);
     }
     
-    public Flight AddFlight(Pilot pilot, DateTime departureDateTime, double duration, FlightType flightType)
+    public Flight AddFlight(Pilot pilot, DateTime departureDateTime, double duration, FlightType flightType, int airportOneId, int airportTwoId)
     {
         Flight flight = new Flight(0, pilot, departureDateTime, duration, flightType);
+        flight.Airports.Add(this.GetAirport(airportOneId));
+        flight.Airports.Add(this.GetAirport(airportTwoId));
         this.Validate(flight);
         Console.WriteLine("adding flight");
         _repo.CreateFlight(flight);

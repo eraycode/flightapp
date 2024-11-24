@@ -126,12 +126,12 @@ public class InMemoryRepository : IRepository
         _airports.Add(ap3);
         _airports.Add(ap4);
             
-        /*
+        
         _flights.Add(flight1);
         _flights.Add(flight2);
         _flights.Add(flight3);
         _flights.Add(flight4);
-        */
+        
         _pilots.Add(pilot1);
         _pilots.Add(pilot2);
         _pilots.Add(pilot3);
