@@ -1,7 +1,7 @@
 ﻿using FlightManagement.DAL;
 using FlightManagement.BL;
 
-namespace FlightManagement.UI_CA;
+namespace FlightManagement.UI.CA;
 
 public class Program
 {

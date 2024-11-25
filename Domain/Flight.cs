@@ -32,18 +32,6 @@ public class Flight : IValidatableObject
         Type = type;
     }
 
-    public override string ToString()
-    {
-        if (Airports.Count == 0)
-        {
-            return $"Flight {FlightId}\nNo airports specified\nDeparts at {DepartureDateTime}\nDuration: {Duration} hours\nType: {Type}";
-        }
-
-        string stopsAt = Airports.Count > 2 ? $" {Airports[1].Name} => " : string.Empty;
-        int lastIndex = Airports.Count - 1;
-        return $"Flight {FlightId}\n{Airports[0].Name} => {stopsAt} {Airports[lastIndex].Name}\nDeparts at {DepartureDateTime}\nDuration: {Duration} hours\nType: {Type}";
-    }
-
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         List<ValidationResult> errors = new List<ValidationResult>();

@@ -24,9 +24,4 @@ public class Airport
         Country = country;
         Code = code;
     }
-    
-    public override string ToString()
-    {
-        return $"{Name} | ID: {AirportId} | {Code} | {Country} | Flights: {Flights.Count}";
-    }
 } 

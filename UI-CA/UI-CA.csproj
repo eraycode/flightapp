@@ -5,12 +5,13 @@
         <TargetFramework>net8.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>disable</Nullable>
-        <AssemblyName>FlightManagement.UI_CA</AssemblyName>
-        <RootNamespace>FlightManagement.UI_CA</RootNamespace>
+        <AssemblyName>FlightManagement.UI.CA</AssemblyName>
+        <RootNamespace>FlightManagement.UI.CA</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\BL\BL.csproj" />
+        <ProjectReference Include="..\BL\BL.csproj" />
+        <ProjectReference Include="..\Domain\Domain.csproj" />
     </ItemGroup>
 
 </Project>

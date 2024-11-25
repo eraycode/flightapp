@@ -14,10 +14,4 @@ public class Pilot
         Age = age;
         FlightHours = flightHours;
     }
-    
-    public override string ToString()
-    {
-        return $"Id: {PilotId}\nName: {Name}\nAge: {Age}\nFlightHours: {FlightHours}";
-    }
-
 }

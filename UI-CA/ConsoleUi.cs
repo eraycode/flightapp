@@ -3,7 +3,7 @@ using FlightManagement.BL;
 using FlightManagement.BL.Domain;
 using FlightManagement.DAL;
 
-namespace FlightManagement.UI_CA;
+namespace FlightManagement.UI.CA;
 
 public class ConsoleUi
 {
