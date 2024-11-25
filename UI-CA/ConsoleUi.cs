@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using FlightManagement.BL;
 using FlightManagement.BL.Domain;
 using FlightManagement.DAL;
+using FlightManagement.UI.CA.Extensions;
 
 namespace FlightManagement.UI.CA;
 
@@ -94,7 +95,7 @@ public class ConsoleUi
         
         foreach (var airport in _flightManager.GetAllAirports())
         {
-            Console.WriteLine(airport.ToString());
+            Console.WriteLine(airport.ToStringExtension());
             Console.WriteLine("-------------");
         }
         Console.WriteLine("=============");
@@ -123,7 +124,7 @@ public class ConsoleUi
             Console.WriteLine("=============================");
             foreach (var airport in _flightManager.GetAirportsByCountry(selectedCountry))
             {
-                Console.WriteLine(airport.ToString());
+                Console.WriteLine(airport.ToStringExtension());
                 Console.WriteLine("-------------");
             }
         }
@@ -135,7 +136,7 @@ public class ConsoleUi
         Console.WriteLine("============");
         foreach (var flight in _flightManager.GetAllFlights())
         {
-            Console.WriteLine(flight.ToString());
+            Console.WriteLine(flight.ToStringExtension());
             Console.WriteLine("-------------");
         }
     }
@@ -195,7 +196,7 @@ public class ConsoleUi
         {
             foreach (var flight in foundFlights)
             {
-                Console.WriteLine(flight);
+                Console.WriteLine(flight.ToStringExtension());
                 Console.WriteLine("------------");
             }
         }
@@ -287,7 +288,7 @@ public class ConsoleUi
 
 
                 _flightManager.AddAirport(name, country, code);
-                Console.WriteLine("Airport added successfully.");
+                Console.WriteLine($"Airport {name} added successfully.");
                 break;
             }
             catch (Exception ex)
