@@ -4,8 +4,8 @@ namespace FlightManagement.DAL;
 
 public class InMemoryRepository : IRepository
 {
-    public static List<Airport> _airports = new List<Airport>();
-    public static List<Flight> _flights = new List<Flight>();
+    private static List<Airport> _airports = new List<Airport>();
+    private static List<Flight> _flights = new List<Flight>();
     public static List<Pilot> _pilots = new List<Pilot>();
 
     public Flight ReadFlight(int flightId)
@@ -35,7 +35,7 @@ public class InMemoryRepository : IRepository
         if (_flights.Count == 0 || _flights == null)
             flight.FlightId = 1;
         else
-            flight.FlightId = _flights.Count + 1;
+            flight.FlightId = _flights.Max(f => f.FlightId) + 1;
         _flights.Add(flight);
     }
 
@@ -59,7 +59,7 @@ public class InMemoryRepository : IRepository
         if (_airports.Count == 0 || _airports == null)
             airport.AirportId = 1;
         else
-            airport.AirportId = _airports.Count + 1;
+            airport.AirportId = _airports.Max(a => a.AirportId) + 1;
         _airports.Add(airport);
     }
 

@@ -9,8 +9,10 @@ public class Program
     {
         IRepository repo = new InMemoryRepository();
         IManager manager = new Manager(repo);
-        InMemoryRepository.Seed();
+        
         ConsoleUi ui = new ConsoleUi(manager);
+        
+        InMemoryRepository.Seed();
         ui.Run();
     }
 }

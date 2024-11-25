@@ -7,16 +7,15 @@ public class Flight : IValidatableObject
     
     [Required(ErrorMessage = "Flight needs at least 2 airports")]
     [MinLength(2, ErrorMessage = "Flight needs at least 2 airports")]
+    // FlightExtension gebruikt indexgebaseerde toegang tot deze lijst, daarom geen ICollection
     public IList<Airport> Airports { get; set; } = new List<Airport>();
     
     [Required(ErrorMessage = "Flight needs a pilot")]
     public Pilot Pilot { get; set; }
 
     // class properties
-    [Required(ErrorMessage = "Flight needs a departure date")]
     public DateTime DepartureDateTime { get; set; }
     
-    [Required(ErrorMessage = "Flight needs a duration")]
     [Range(0, double.MaxValue, ErrorMessage = "Duration must be a positive number")]
     public double Duration { get; set; }
     
@@ -37,7 +36,7 @@ public class Flight : IValidatableObject
         List<ValidationResult> errors = new List<ValidationResult>();
         if (DepartureDateTime < DateTime.Now)
         {
-            errors.Add(new ValidationResult("Vertrekdatum kan niet in het verleden liggen",
+            errors.Add(new ValidationResult("Departure date must be in the future",
                 new string[] { nameof(DepartureDateTime) }));
         }
         return errors;

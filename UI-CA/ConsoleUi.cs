@@ -40,7 +40,7 @@ public class ConsoleUi
                         ShowFlightsByTypeAndOrDate();
                         break;
                     case 5:
-                        addFlight();
+                        AddFlight();
                         break;
                     case 6:
                         addAirport();
@@ -202,7 +202,7 @@ public class ConsoleUi
         }
     }
 
-    public void addFlight()
+    public void AddFlight()
     {
         while (true)
         {
@@ -264,6 +264,10 @@ public class ConsoleUi
                 Console.WriteLine("Flight added successfully.");
                 break;
             }
+            catch (ValidationException ex)
+            {
+                Console.WriteLine($"Validation error: {ex.Message.Replace("|", "\n")}"); // pipe is used in manager
+            }
             catch (Exception ex)
             {
                 Console.WriteLine($"Error: {ex.Message}. Please try again.");
@@ -290,6 +294,10 @@ public class ConsoleUi
                 _flightManager.AddAirport(name, country, code);
                 Console.WriteLine($"Airport {name} added successfully.");
                 break;
+            }
+            catch (ValidationException ex)
+            {
+                Console.WriteLine($"Validation error: {ex.Message.Replace("|", "\n")}"); // pipe is used in manager
             }
             catch (Exception ex)
             {

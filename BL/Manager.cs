@@ -33,7 +33,7 @@ public class Manager : IManager
         Flight flight = new Flight(0, pilot, departureDateTime, duration, flightType);
         flight.Airports.Add(this.GetAirport(airportOneId));
         flight.Airports.Add(this.GetAirport(airportTwoId));
-        this.Validate(flight);
+        Validate(flight);
         Console.WriteLine("adding flight");
         _repo.CreateFlight(flight);
         return flight;
@@ -57,19 +57,21 @@ public class Manager : IManager
     public Airport AddAirport(string name, string country, string code)
     {
         Airport airport = new Airport(name, 0, country, code);
-        this.Validate(airport);
+        Validate(airport);
         _repo.CreateAirport(airport);
         return airport;
     }
     
-    private void Validate(Flight flight)
-    {
-      Validator.ValidateObject(flight, new ValidationContext(flight), true);
-    }
     
-    private void Validate(Airport airport)
+    private void Validate(object model)
     {
-        Console.WriteLine("Validating airport");
-        Validator.ValidateObject(airport, new ValidationContext(airport), true);
+        ICollection<ValidationResult> errors = new List<ValidationResult>();
+        bool isValid = Validator.TryValidateObject(model, new ValidationContext(model), errors, true);
+        
+        if (!isValid)
+        {
+            string errorMessages = string.Join("|", errors.Select(e => e.ErrorMessage));
+            throw new ValidationException(errorMessages);
+        }
     }
 }
