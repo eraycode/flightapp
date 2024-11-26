@@ -43,7 +43,7 @@ public class ConsoleUi
                         AddFlight();
                         break;
                     case 6:
-                        addAirport();
+                        AddAirport();
                         break;
                     default:
                         Console.WriteLine("Invalid choice. Please try again.");
@@ -275,7 +275,7 @@ public class ConsoleUi
         }
     }
 
-    public void addAirport()
+    public void AddAirport()
     {
         while (true)
         {

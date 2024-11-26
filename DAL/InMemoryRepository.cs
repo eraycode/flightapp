@@ -80,9 +80,6 @@ public class InMemoryRepository : IRepository
         Flight flight3 = new Flight(3, pilot1, new DateTime(2024, 9, 28, 00, 0, 0), 3.5, FlightType.Private);
         Flight flight4 = new Flight(4, pilot2, new DateTime(2024, 9, 28, 0, 0, 0), 3.5, FlightType.International);
         
-        // Test validatie
-        Flight flight5 = new Flight(5, pilot1, new DateTime(2023, 9, 29, 0, 0, 0), 0, FlightType.Domestic);
-        
         // Brussels -> Antwerp
         // 26/09/2024 08:00
         // 1.5 hours

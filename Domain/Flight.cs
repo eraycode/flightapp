@@ -2,7 +2,8 @@ namespace FlightManagement.BL.Domain;
 using System.ComponentModel.DataAnnotations;
 public class Flight : IValidatableObject
 {
-    // relatie properties
+    // Navigation properties
+    [Key]
     public int FlightId { get;  set; }
     
     [Required(ErrorMessage = "Flight needs at least 2 airports")]
@@ -13,7 +14,7 @@ public class Flight : IValidatableObject
     [Required(ErrorMessage = "Flight needs a pilot")]
     public Pilot Pilot { get; set; }
 
-    // class properties
+    // Scalar properties
     public DateTime DepartureDateTime { get; set; }
     
     [Range(0, double.MaxValue, ErrorMessage = "Duration must be a positive number")]

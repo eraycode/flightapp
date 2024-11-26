@@ -7,6 +7,7 @@ public class Airport
     [Required(ErrorMessage = "Naam is verplicht")]
     [StringLength(50, ErrorMessage = "Naam mag maximaal 50 karakters bevatten")]
     public string Name { get; private set; }
+    [Key]
     public int AirportId { get;  set; }
     
     [RegularExpression("^[A-Z]{3}$", ErrorMessage = "Code moet exact 3 hoofdletters bevatten.")]
