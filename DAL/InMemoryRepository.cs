@@ -30,13 +30,14 @@ public class InMemoryRepository : IRepository
         return _flights.Where(f => f.Type == flightType && f.DepartureDateTime == dateTime);
     }
 
-    public void CreateFlight(Flight flight)
+    public Flight CreateFlight(Flight flight)
     {
         if (_flights.Count == 0 || _flights == null)
             flight.FlightId = 1;
         else
             flight.FlightId = _flights.Max(f => f.FlightId) + 1;
         _flights.Add(flight);
+        return flight;
     }
 
     public Airport ReadAirport(int airportId)
@@ -54,13 +55,14 @@ public class InMemoryRepository : IRepository
         return _airports.Where(a => a.Country == country);
     }
 
-    public void CreateAirport(Airport airport)
+    public Airport CreateAirport(Airport airport)
     {
         if (_airports.Count == 0 || _airports == null)
             airport.AirportId = 1;
         else
             airport.AirportId = _airports.Max(a => a.AirportId) + 1;
         _airports.Add(airport);
+        return airport;
     }
 
     public static void Seed()

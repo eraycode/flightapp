@@ -11,43 +11,55 @@ public class Repository : IRepository
         _context = context;
     }
     
-    public Flight ReadFlight(int flightId)
+    public Flight ReadFlight(int flightId)  
     {
-        return _context.Flights.Find(flightId);
+        return _context.Flights.SingleOrDefault(f => f.FlightId == flightId);
     }
 
     public IEnumerable<Flight> ReadAllFlights()
     {
-        throw new NotImplementedException();
+        var flights  = _context.Flights;
+        return flights.ToList();
     }
 
     public IEnumerable<Flight> ReadFlightsByTypeAndOrDate(FlightType? flightType, DateTime? date)
     {
-        throw new NotImplementedException();
+        return _context.Flights
+            .Where(f => f.Type == flightType || f.DepartureDateTime.Date == date)
+            .ToList();
     }
 
-    public void CreateFlight(Flight flight)
+    public Flight CreateFlight(Flight flight)
     {
-        throw new NotImplementedException();
+        _context.Flights.Add(flight);
+        _context.SaveChanges();
+        
+        return flight;
     }
 
     public Airport ReadAirport(int airportId)
     {
-        throw new NotImplementedException();
+        return _context.Airports.Find(airportId);
     }
 
     public IEnumerable<Airport> ReadAllAirports()
     {
-        throw new NotImplementedException();
+        var airport = _context.Airports;
+        return airport.ToList();
     }
 
     public IEnumerable<Airport> ReadAirportsByCountry(string country)
     {
-        throw new NotImplementedException();
+        return _context.Airports
+            .Where(a => a.Country == country)
+            .ToList();
     }
 
-    public void CreateAirport(Airport airport)
+    public Airport CreateAirport(Airport airport)
     {
-        throw new NotImplementedException();
+        _context.Airports.Add(airport);
+        _context.SaveChanges();
+        
+        return airport;
     }
 }

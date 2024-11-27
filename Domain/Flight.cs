@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations.Schema;
+
 namespace FlightManagement.BL.Domain;
 using System.ComponentModel.DataAnnotations;
 public class Flight : IValidatableObject
@@ -8,6 +10,8 @@ public class Flight : IValidatableObject
     
     [Required(ErrorMessage = "Flight needs at least 2 airports")]
     [MinLength(2, ErrorMessage = "Flight needs at least 2 airports")]
+    
+    [NotMapped]
     // FlightExtension gebruikt indexgebaseerde toegang tot deze lijst, daarom geen ICollection
     public IList<Airport> Airports { get; set; } = new List<Airport>();
     

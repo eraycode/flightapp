@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace FlightManagement.BL.Domain;
 
@@ -16,6 +17,7 @@ public class Airport
     public string Country { get; private set; }
     
     //relatie property
+    [NotMapped]
     public ICollection<Flight> Flights { get; private set; } = new List<Flight>();
     
     public Airport(string name, int airportId, string country, string code)
