@@ -1,11 +1,10 @@
 ﻿using FlightManagement.BL.Domain;
-
 namespace FlightManagement.DAL.EF;
 
 public class Repository : IRepository
 {
     private readonly FlightDbContext _context;
-    
+     
     public Repository(FlightDbContext context)
     {
         _context = context;
@@ -13,7 +12,7 @@ public class Repository : IRepository
     
     public Flight ReadFlight(int flightId)  
     {
-        return _context.Flights.SingleOrDefault(f => f.FlightId == flightId);
+        return _context.Flights.Find(flightId);
     }
 
     public IEnumerable<Flight> ReadAllFlights()
@@ -24,9 +23,25 @@ public class Repository : IRepository
 
     public IEnumerable<Flight> ReadFlightsByTypeAndOrDate(FlightType? flightType, DateTime? date)
     {
-        return _context.Flights
-            .Where(f => f.Type == flightType || f.DepartureDateTime.Date == date)
-            .ToList();
+        IQueryable<Flight> query = _context.Flights.AsQueryable();
+
+        if (flightType.HasValue && date.HasValue)
+        {
+            query = query.Where(f => f.Type == flightType.Value && f.DepartureDateTime.Date == date.Value.Date);
+        }
+        else
+        {
+            if (flightType.HasValue)
+            {
+                query = query.Where(f => f.Type == flightType.Value);
+            }
+
+            if (date.HasValue)
+            {
+                query = query.Where(f => f.DepartureDateTime.Date == date.Value.Date);
+            }
+        }
+        return query.ToList();
     }
 
     public Flight CreateFlight(Flight flight)
