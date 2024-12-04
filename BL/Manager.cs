@@ -30,7 +30,7 @@ public class Manager : IManager
     
     public Flight AddFlight(Pilot pilot, DateTime departureDateTime, double duration, FlightType flightType, int airportOneId, int airportTwoId)
     {
-        Flight flight = new Flight(0, pilot, departureDateTime, duration, flightType);
+        Flight flight = new Flight { FlightId = 0, Pilot = pilot, DepartureDateTime = departureDateTime, Duration = duration, Type = flightType, Airports = new List<Airport>() };
         flight.Airports.Add(this.GetAirport(airportOneId));
         flight.Airports.Add(this.GetAirport(airportTwoId));
         Validate(flight);
@@ -56,7 +56,7 @@ public class Manager : IManager
     
     public Airport AddAirport(string name, string country, string code)
     {
-        Airport airport = new Airport(name, 0, country, code);
+        Airport airport = new Airport { Name = name, AirportId = 0, Country = country, Code = code, Flights = new List<Flight>()};
         Validate(airport);
         _repo.CreateAirport(airport);
         return airport;

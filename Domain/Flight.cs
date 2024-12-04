@@ -13,9 +13,10 @@ public class Flight : IValidatableObject
     
     [NotMapped]
     // FlightExtension gebruikt indexgebaseerde toegang tot deze lijst, daarom geen ICollection
-    public IList<Airport> Airports { get; set; } = new List<Airport>();
+    public ICollection<Airport> Airports { get; set; }
     
     [Required(ErrorMessage = "Flight needs a pilot")]
+    [NotMapped]
     public Pilot Pilot { get; set; }
 
     // Scalar properties
@@ -27,14 +28,7 @@ public class Flight : IValidatableObject
     [Required(ErrorMessage = "Flight needs a type (Domestic, International, Private)")]
     public FlightType Type { get; set; }
 
-    public Flight(int flightId, Pilot pilot, DateTime departureDateTime, double duration, FlightType type)
-    {
-        FlightId = flightId;
-        Pilot = pilot;
-        DepartureDateTime = departureDateTime;
-        Duration = duration;
-        Type = type;
-    }
+   
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {

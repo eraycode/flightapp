@@ -22,7 +22,6 @@ public class ConsoleUi
             try
             {
                 int choice = ShowMenu();
-
                 switch (choice)
                 {
                     case 0:
@@ -100,6 +99,8 @@ public class ConsoleUi
         }
         Console.WriteLine("=============");
     }
+    
+    
     private void FilterAirportsByCountry()
     {
         var countries = _flightManager.GetAllAirports().Select(a => a.Country).Distinct().ToList(); // unieke landen
@@ -120,6 +121,7 @@ public class ConsoleUi
         }
         else
         {
+            Console.WriteLine();
             Console.WriteLine($"Airports in {selectedCountry}:");
             Console.WriteLine("=============================");
             foreach (var airport in _flightManager.GetAirportsByCountry(selectedCountry))
