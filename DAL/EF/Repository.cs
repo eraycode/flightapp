@@ -25,12 +25,12 @@ public class Repository : IRepository
     {
         IQueryable<Flight> query = _context.Flights.AsQueryable();
 
-        if (flightType.HasValue && date.HasValue)
+        /*if (flightType.HasValue && date.HasValue)
         {
             query = query.Where(f => f.Type == flightType.Value && f.DepartureDateTime.Date == date.Value.Date);
         }
-        else
-        {
+        else*/
+        
             if (flightType.HasValue)
             {
                 query = query.Where(f => f.Type == flightType.Value);
@@ -40,7 +40,7 @@ public class Repository : IRepository
             {
                 query = query.Where(f => f.DepartureDateTime.Date == date.Value.Date);
             }
-        }
+        
         return query.ToList();
     }
 

@@ -8,28 +8,26 @@ public class Flight : IValidatableObject
     [Key]
     public int FlightId { get;  set; }
     
-    [Required(ErrorMessage = "Flight needs at least 2 airports")]
-    [MinLength(2, ErrorMessage = "Flight needs at least 2 airports")]
+    [Required]
+    [MinLength(2)]
     
     [NotMapped]
     // FlightExtension gebruikt indexgebaseerde toegang tot deze lijst, daarom geen ICollection
     public ICollection<Airport> Airports { get; set; }
     
-    [Required(ErrorMessage = "Flight needs a pilot")]
+    [Required]
     [NotMapped]
     public Pilot Pilot { get; set; }
 
     // Scalar properties
     public DateTime DepartureDateTime { get; set; }
     
-    [Range(0, double.MaxValue, ErrorMessage = "Duration must be a positive number")]
+    [Range(0, double.MaxValue)]
     public double Duration { get; set; }
     
-    [Required(ErrorMessage = "Flight needs a type (Domestic, International, Private)")]
+    [Required]
     public FlightType Type { get; set; }
-
-   
-
+    
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         List<ValidationResult> errors = new List<ValidationResult>();

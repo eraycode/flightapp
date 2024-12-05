@@ -163,20 +163,20 @@ public class ConsoleUi
             }
         }
 
-        Console.WriteLine("Enter date (yyyy-MM-dd HH:mm) or leave blank: ");
+        Console.WriteLine("Enter date (yyyy-MM-dd or yyyy-MM-dd HH:mm) or leave blank: ");
         string dateInput = Console.ReadLine();
 
         DateTime? date = null;
-        // TODO tijd / datum wel of niet vragen
         if (!string.IsNullOrEmpty(dateInput))
         {
-            if (DateTime.TryParseExact(dateInput, new[] { "yyyy-MM-dd HH:mm", "yyyy/MM/dd HH:mm" }, null, System.Globalization.DateTimeStyles.None, out DateTime parsedDate))
+            string[] formats = { "yyyy-MM-dd", "yyyy-MM-dd HH:mm" };
+            if (DateTime.TryParseExact(dateInput, formats, null, System.Globalization.DateTimeStyles.None, out DateTime parsedDate))
             {
                 date = parsedDate;
             }
             else
             {
-                Console.WriteLine("Invalid date and time format.");
+                Console.WriteLine("Invalid date and/or time format.");
                 return;
             }
         }
@@ -294,8 +294,7 @@ public class ConsoleUi
 
                 Console.WriteLine("Enter airport code: ");
                 string code = Console.ReadLine();
-
-
+                
                 _flightManager.AddAirport(name, country, code);
                 Console.WriteLine($"Airport {name} added successfully.");
                 break;

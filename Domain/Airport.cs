@@ -5,15 +5,15 @@ namespace FlightManagement.BL.Domain;
 
 public class Airport
 {
-    [Required(ErrorMessage = "Naam is verplicht")]
-    [StringLength(50, ErrorMessage = "Naam mag maximaal 50 karakters bevatten")]
+    [Required]
+    [StringLength(50)]
     public string Name { get; set; }
     [Key]
     public int AirportId { get;  set; }
     
-    [RegularExpression("^[A-Z]{3}$", ErrorMessage = "Code moet exact 3 hoofdletters bevatten.")]
+    [RegularExpression("^[A-Z]{3}$")]
     public string Code { get;  set; }
-    [Required(ErrorMessage = "Land is verplicht")]
+    [Required]
     public string Country { get;  set; }
     
     //relatie property

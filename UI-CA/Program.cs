@@ -10,7 +10,7 @@ public class Program
     public static void Main()
     {
         var dbOptionsBuilder = new DbContextOptionsBuilder<FlightDbContext>();
-        dbOptionsBuilder.UseSqlite("Data Source=FlightManagementDb_EFCodeFirst.db");
+        dbOptionsBuilder.UseSqlite("Data Source=../../../../FlightManagementDb_EFCodeFirst.db");
         FlightDbContext context = new FlightDbContext(dbOptionsBuilder.Options);
         
         IRepository repo = new Repository(context);
