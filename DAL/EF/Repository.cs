@@ -77,4 +77,10 @@ public class Repository : IRepository
         
         return airport;
     }
+    
+    //TODO
+    public IEnumerable<Pilot> ReadAllPilots()
+    {
+        return _context.Pilots.ToList();
+    }
 }

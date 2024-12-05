@@ -13,4 +13,6 @@ public interface IRepository
     IEnumerable<Airport> ReadAllAirports();
     IEnumerable<Airport> ReadAirportsByCountry(string country);
     Airport CreateAirport(Airport airport);
+    
+    IEnumerable<Pilot> ReadAllPilots(); // TODO
 }

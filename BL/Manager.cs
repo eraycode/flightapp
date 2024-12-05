@@ -62,6 +62,11 @@ public class Manager : IManager
         return airport;
     }
     
+    // TODO
+    public IEnumerable<Pilot> GetAllPilots()
+    {
+        return _repo.ReadAllPilots();
+    }
     
     private void Validate(object model)
     {

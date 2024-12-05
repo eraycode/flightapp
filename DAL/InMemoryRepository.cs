@@ -6,8 +6,12 @@ public class InMemoryRepository : IRepository
 {
     private static List<Airport> _airports = new List<Airport>();
     private static List<Flight> _flights = new List<Flight>();
-    public static List<Pilot> _pilots = new List<Pilot>();
+    private static List<Pilot> _pilots = new List<Pilot>();
 
+    public IEnumerable<Pilot> ReadAllPilots()
+    {
+        return _pilots;
+    }
     public Flight ReadFlight(int flightId)
     {
         return _flights.SingleOrDefault(f => f.FlightId == flightId);
@@ -65,12 +69,12 @@ public class InMemoryRepository : IRepository
         return airport;
     }
 
-    public static void Seed()
+     public static void Seed()
     {
         // Test data + id's geinitialiseerd
-        Pilot pilot1 = new Pilot { PilotId = 1, Name = "Eray Zati", Age = 19, FlightHours = 100, Flights = new List<Flight>() };
-        Pilot pilot2 = new Pilot { PilotId = 2, Name = "Brad Pitt", Age = 28, FlightHours = 800, Flights = new List<Flight>()  };
-        Pilot pilot3 = new Pilot { PilotId = 3, Name = "Arda Güler", Age = 19, FlightHours = 400, Flights = new List<Flight>()  };
+        Pilot pilot1 = new Pilot { PilotId = 1, Name = "Eray Zati", Age = 19, FlightHours = 100 };
+        Pilot pilot2 = new Pilot { PilotId = 2, Name = "Brad Pitt", Age = 28, FlightHours = 800 };
+        Pilot pilot3 = new Pilot { PilotId = 3, Name = "Arda Güler", Age = 19, FlightHours = 400 };
         
         Airport ap1 = new Airport { Name = "Brussels Airport", AirportId = 1, Country = "Belgium", Code = "BRU", Flights = new List<Flight>() };
         Airport ap2 = new Airport { Name = "Istanbul Airport", AirportId = 2, Country = "Turkey", Code = "IGA", Flights = new List<Flight>()  };
@@ -81,7 +85,8 @@ public class InMemoryRepository : IRepository
         Flight flight2 = new Flight { FlightId = 2, Pilot = pilot2, DepartureDateTime = new DateTime(2024, 9, 27, 0, 0, 0), Duration = 2.5, Type = FlightType.International, Airports = new List<Airport>() };
         Flight flight3 = new Flight { FlightId = 3, Pilot = pilot1, DepartureDateTime = new DateTime(2024, 9, 28, 00, 0, 0), Duration = 3.5, Type = FlightType.Private, Airports = new List<Airport>() };
         Flight flight4 = new Flight { FlightId = 4, Pilot = pilot2, DepartureDateTime = new DateTime(2024, 9, 28, 0, 0, 0), Duration = 3.5, Type = FlightType.International, Airports = new List<Airport>() };
-
+                
+        
         // Brussels -> Antwerp
         // 26/09/2024 08:00
         // 1.5 hours
@@ -117,14 +122,12 @@ public class InMemoryRepository : IRepository
         flight4.Airports.Add(ap2);
         ap4.Flights.Add(flight1);
         ap2.Flights.Add(flight1);
-
-
-        // Lijst vullen
+        
+       
         _airports.Add(ap1);
         _airports.Add(ap2);
         _airports.Add(ap3);
         _airports.Add(ap4);
-            
         
         _flights.Add(flight1);
         _flights.Add(flight2);

@@ -16,10 +16,10 @@ public static class DataSeeder
         Airport ap3 = new Airport { Name = "Dubai Airport", AirportId = 3, Country = "United Arab Emirates", Code = "DXB", Flights = new List<Flight>()  };
         Airport ap4 = new Airport { Name = "Antwerpen Airport", AirportId = 4, Country = "Belgium", Code = "ANR", Flights = new List<Flight>()  };
 
-        Flight flight1 = new Flight { FlightId = 1, Pilot = pilot3, DepartureDateTime = new DateTime(2024, 9, 26, 0, 0, 0), Duration = 1.5, Type = FlightType.Domestic, Airports = new List<Airport>() };
-        Flight flight2 = new Flight { FlightId = 2, Pilot = pilot2, DepartureDateTime = new DateTime(2024, 9, 27, 0, 0, 0), Duration = 2.5, Type = FlightType.International, Airports = new List<Airport>() };
-        Flight flight3 = new Flight { FlightId = 3, Pilot = pilot1, DepartureDateTime = new DateTime(2024, 9, 28, 00, 0, 0), Duration = 3.5, Type = FlightType.Private, Airports = new List<Airport>() };
-        Flight flight4 = new Flight { FlightId = 4, Pilot = pilot2, DepartureDateTime = new DateTime(2024, 9, 28, 0, 0, 0), Duration = 3.5, Type = FlightType.International, Airports = new List<Airport>() };
+        Flight flight1 = new Flight { FlightId = 1, Pilot = pilot3, DepartureDateTime = new DateTime(2024, 9, 26, 8, 0, 0), Duration = 1.5, Type = FlightType.Domestic, Airports = new List<Airport>() };
+        Flight flight2 = new Flight { FlightId = 2, Pilot = pilot2, DepartureDateTime = new DateTime(2024, 9, 27, 9, 0, 0), Duration = 2.5, Type = FlightType.International, Airports = new List<Airport>() };
+        Flight flight3 = new Flight { FlightId = 3, Pilot = pilot1, DepartureDateTime = new DateTime(2024, 9, 28, 10, 0, 0), Duration = 3.5, Type = FlightType.Private, Airports = new List<Airport>() };
+        Flight flight4 = new Flight { FlightId = 4, Pilot = pilot2, DepartureDateTime = new DateTime(2024, 9, 28, 11, 0, 0), Duration = 3.5, Type = FlightType.International, Airports = new List<Airport>() };
                 
         
         // Brussels -> Antwerp

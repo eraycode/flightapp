@@ -103,7 +103,7 @@ public class ConsoleUi
     
     private void FilterAirportsByCountry()
     {
-        var countries = _flightManager.GetAllAirports().Select(a => a.Country).Distinct().ToList(); // unieke landen
+        var countries = _flightManager.GetAllAirports().Select(a => a.Country).ToList(); // unieke landen
         Console.WriteLine("Available Countries:");
         Console.WriteLine("====================");
         foreach (string country in countries)
@@ -163,19 +163,20 @@ public class ConsoleUi
             }
         }
 
-        Console.WriteLine("Enter date (yyyy-MM-dd) or leave blank: ");
+        Console.WriteLine("Enter date (yyyy-MM-dd HH:mm) or leave blank: ");
         string dateInput = Console.ReadLine();
 
         DateTime? date = null;
+        // TODO tijd / datum wel of niet vragen
         if (!string.IsNullOrEmpty(dateInput))
         {
-            if (DateTime.TryParse(dateInput, out DateTime parsedDate))
+            if (DateTime.TryParseExact(dateInput, new[] { "yyyy-MM-dd HH:mm", "yyyy/MM/dd HH:mm" }, null, System.Globalization.DateTimeStyles.None, out DateTime parsedDate))
             {
                 date = parsedDate;
             }
             else
             {
-                Console.WriteLine("Invalid date format.");
+                Console.WriteLine("Invalid date and time format.");
                 return;
             }
         }
@@ -210,17 +211,19 @@ public class ConsoleUi
         {
             try
             {
+                /*TODO*/
                 Console.WriteLine("Available Pilots:");
-                foreach (var pilot in InMemoryRepository._pilots)
+                foreach (var pilot in _flightManager.GetAllPilots())
                 {
                     Console.WriteLine($"ID: {pilot.PilotId}, Name: {pilot.Name}");
                 }
                 Console.WriteLine("Enter pilot ID: ");
-                if (!int.TryParse(Console.ReadLine(), out int pilotId) || InMemoryRepository._pilots.All(p => p.PilotId != pilotId))
+                if (!int.TryParse(Console.ReadLine(), out int pilotId) || _flightManager.GetAllPilots().All(p => p.PilotId != pilotId))
                 {
                     Console. WriteLine("Invalid pilot ID. Please enter a valid pilot ID.");
                     continue;
                 }
+                
 
                 Console.WriteLine("Available Airports:");
                 foreach (var airport in _flightManager.GetAllAirports())
@@ -256,7 +259,7 @@ public class ConsoleUi
                 FlightType flightType = (FlightType)Enum.Parse(typeof(FlightType), Console.ReadLine(), true);
                 
                 _flightManager.AddFlight(
-                    InMemoryRepository._pilots.SingleOrDefault(p => p.PilotId == pilotId),
+                    _flightManager.GetAllPilots().Single(p => p.PilotId == pilotId),
                     departureDateTime, 
                     duration, 
                     flightType,

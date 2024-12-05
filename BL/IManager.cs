@@ -13,4 +13,7 @@ public interface IManager
     public IEnumerable<Airport> GetAllAirports();
     public IEnumerable<Airport> GetAirportsByCountry(string country);
     public Airport AddAirport(string name, string country, string code);
+    
+    // TODO
+    public IEnumerable<Pilot> GetAllPilots();
 }
