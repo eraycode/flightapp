@@ -103,7 +103,8 @@ public class ConsoleUi
     
     private void FilterAirportsByCountry()
     {
-        var countries = _flightManager.GetAllAirports().Select(a => a.Country).ToList(); // unieke landen
+        List<Airport> airports = _flightManager.GetAllAirports().ToList();
+        var countries = airports.Select(a => a.Country).ToList(); // unieke landen
         Console.WriteLine("Available Countries:");
         Console.WriteLine("====================");
         foreach (string country in countries)
@@ -115,7 +116,7 @@ public class ConsoleUi
         Console.WriteLine("Enter country: ");
         string selectedCountry = Console.ReadLine();
 
-        if (!_flightManager.GetAllAirports().Any(a => a.Country.Equals(selectedCountry, StringComparison.OrdinalIgnoreCase)))
+        if (!airports.Any(a => a.Country.Equals(selectedCountry, StringComparison.OrdinalIgnoreCase)))
         {
             Console.WriteLine($"No airports found in {selectedCountry}. Please enter a valid country.");
         }
@@ -207,18 +208,20 @@ public class ConsoleUi
 
     public void AddFlight()
     {
+        List<Pilot> pilots = _flightManager.GetAllPilots().ToList();
+        List<Airport> airports = _flightManager.GetAllAirports().ToList();
         while (true)
         {
             try
             {
-                /*TODO*/
                 Console.WriteLine("Available Pilots:");
-                foreach (var pilot in _flightManager.GetAllPilots())
+                foreach (var pilot in pilots)
                 {
                     Console.WriteLine($"ID: {pilot.PilotId}, Name: {pilot.Name}");
                 }
+                
                 Console.WriteLine("Enter pilot ID: ");
-                if (!int.TryParse(Console.ReadLine(), out int pilotId) || _flightManager.GetAllPilots().All(p => p.PilotId != pilotId))
+                if (!int.TryParse(Console.ReadLine(), out int pilotId) || !pilots.Any(p => p.PilotId == pilotId))
                 {
                     Console. WriteLine("Invalid pilot ID. Please enter a valid pilot ID.");
                     continue;
@@ -226,16 +229,18 @@ public class ConsoleUi
                 
 
                 Console.WriteLine("Available Airports:");
-                foreach (var airport in _flightManager.GetAllAirports())
+                foreach (var airport in airports)
                 {
                     Console.WriteLine($"ID: {airport.AirportId}, Name: {airport.Name}");
                 }
+                
                 Console.WriteLine("Enter the ID of the first airport: ");
                 if (!int.TryParse(Console.ReadLine(), out int airportOneId) || _flightManager.GetAirport(airportOneId) == null)
                 {
                     Console.WriteLine("Invalid airport ID. Please enter a valid airport ID.");
                     continue;
                 }
+                
                 Console.WriteLine("Enter the ID of the second airport: ");
                 if (!int.TryParse(Console.ReadLine(), out int airportTwoId) || _flightManager.GetAirport(airportTwoId) == null)
                 {
@@ -245,7 +250,11 @@ public class ConsoleUi
                 
                 
                 Console.WriteLine("Enter departure date (yyyy-MM-dd): ");
-                DateTime departureDateTime = DateTime.Parse(Console.ReadLine());
+                if (!DateTime.TryParse(Console.ReadLine(), out DateTime departureDateTime))
+                {
+                    Console.WriteLine("Invalid date format. Please enter a valid date.");
+                    continue;
+                }
 
                 Console.WriteLine("Enter duration (hours) with a comma : ");
                 if (!double.TryParse(Console.ReadLine(), out double duration))
@@ -259,7 +268,7 @@ public class ConsoleUi
                 FlightType flightType = (FlightType)Enum.Parse(typeof(FlightType), Console.ReadLine(), true);
                 
                 _flightManager.AddFlight(
-                    _flightManager.GetAllPilots().Single(p => p.PilotId == pilotId),
+                    pilots.Single(p => p.PilotId == pilotId),
                     departureDateTime, 
                     duration, 
                     flightType,

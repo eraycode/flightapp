@@ -34,4 +34,13 @@ public class FlightDbContext : DbContext
         optionsBuilder.LogTo(message => Debug.WriteLine(message), LogLevel.Information);
     }
     
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        // Pilot zijn FlighHours was een Text veld in de database, maar moet een REAL veld zijn.
+        modelBuilder.Entity<Pilot>()
+            .Property(p => p.FlightHours)
+            .HasColumnType("REAL");
+
+        base.OnModelCreating(modelBuilder);
+    }
 }

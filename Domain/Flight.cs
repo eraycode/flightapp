@@ -12,7 +12,6 @@ public class Flight : IValidatableObject
     [MinLength(2)]
     
     [NotMapped]
-    // FlightExtension gebruikt indexgebaseerde toegang tot deze lijst, daarom geen ICollection
     public ICollection<Airport> Airports { get; set; }
     
     [Required]

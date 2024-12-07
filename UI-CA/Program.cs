@@ -18,7 +18,9 @@ public class Program
         
         ConsoleUi ui = new ConsoleUi(manager);
 
-        if(context.CreateDatabase()) DataSeeder.Seed(context);
+        // parameter True word meegegeven om elke keer te beginnen met dezelfde dummy data.
+        // U kunt dit weghalen voor de flights en airports die worden aangemaakt te behouden.
+        if(context.CreateDatabase(true)) DataSeeder.Seed(context);
         
         ui.Run();
     }
