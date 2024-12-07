@@ -10,7 +10,6 @@ public class Flight : IValidatableObject
     
     [Required]
     [MinLength(2)]
-    
     [NotMapped]
     public ICollection<Airport> Airports { get; set; }
     

@@ -1,11 +1,11 @@
 ﻿using FlightManagement.BL.Domain;
 namespace FlightManagement.DAL.EF;
 
-public class Repository : IRepository
+public class EFRepository : IRepository
 {
     private readonly FlightDbContext _context;
      
-    public Repository(FlightDbContext context)
+    public EFRepository(FlightDbContext context)
     {
         _context = context;
     }
@@ -17,29 +17,22 @@ public class Repository : IRepository
 
     public IEnumerable<Flight> ReadAllFlights()
     {
-        var flights  = _context.Flights;
-        return flights.ToList();
+        return _context.Flights.ToList();
     }
 
-    public IEnumerable<Flight> ReadFlightsByTypeAndOrDate(FlightType? flightType, DateTime? date)
+    public IEnumerable<Flight> ReadFlightsByTypeAndOrDate(FlightType? flightType = null, DateTime? date = null)
     {
         IQueryable<Flight> query = _context.Flights.AsQueryable();
-
-        /*if (flightType.HasValue && date.HasValue)
-        {
-            query = query.Where(f => f.Type == flightType.Value && f.DepartureDateTime.Date == date.Value.Date);
-        }
-        else*/
         
-            if (flightType.HasValue)
-            {
-                query = query.Where(f => f.Type == flightType.Value);
-            }
+        if (flightType.HasValue)
+        {
+            query = query.Where(f => f.Type == flightType.Value);
+        }
 
-            if (date.HasValue)
-            {
-                query = query.Where(f => f.DepartureDateTime.Date == date.Value.Date);
-            }
+        if (date.HasValue)
+        {
+            query = query.Where(f => f.DepartureDateTime.Date == date.Value.Date);
+        }
         
         return query.ToList();
     }
@@ -78,7 +71,6 @@ public class Repository : IRepository
         return airport;
     }
     
-    //TODO
     public IEnumerable<Pilot> ReadAllPilots()
     {
         return _context.Pilots.ToList();

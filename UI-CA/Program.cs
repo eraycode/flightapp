@@ -1,5 +1,6 @@
 ﻿using FlightManagement.DAL;
 using FlightManagement.BL;
+using FlightManagement.BL.Domain;
 using FlightManagement.DAL.EF;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,11 +10,11 @@ public class Program
 {
     public static void Main()
     {
-        var dbOptionsBuilder = new DbContextOptionsBuilder<FlightDbContext>();
-        dbOptionsBuilder.UseSqlite("Data Source=../../../../FlightManagementDb_EFCodeFirst.db");
-        FlightDbContext context = new FlightDbContext(dbOptionsBuilder.Options);
+        DbContextOptionsBuilder<FlightDbContext> flightDbContextOptionsBuilder = new DbContextOptionsBuilder<FlightDbContext>();
+        flightDbContextOptionsBuilder.UseSqlite("Data Source=../../../../FlightManagementDb_EFCodeFirst.db");
+        FlightDbContext context = new FlightDbContext(flightDbContextOptionsBuilder.Options);
         
-        IRepository repo = new Repository(context);
+        IRepository repo = new EFRepository(context);
         IManager manager = new Manager(repo);
         
         ConsoleUi ui = new ConsoleUi(manager);

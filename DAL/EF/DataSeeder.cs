@@ -59,19 +59,9 @@ public static class DataSeeder
         ap2.Flights.Add(flight1);
         
        
-        context.Airports.Add(ap1);
-        context.Airports.Add(ap2);
-        context.Airports.Add(ap3);
-        context.Airports.Add(ap4);
-        
-        context.Flights.Add(flight1);
-        context.Flights.Add(flight2);
-        context.Flights.Add(flight3);
-        context.Flights.Add(flight4);
-        
-        context.Pilots.Add(pilot1);
-        context.Pilots.Add(pilot2);
-        context.Pilots.Add(pilot3);
+       context.Airports.AddRange(ap1, ap2, ap3, ap4 );
+       context.Flights.AddRange(flight1, flight2, flight3, flight4);
+       context.Pilots.AddRange(pilot1, pilot2, pilot3);
         
         context.SaveChanges();
         context.ChangeTracker.Clear();

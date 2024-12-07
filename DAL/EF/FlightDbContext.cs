@@ -14,6 +14,18 @@ public class FlightDbContext : DbContext
     public FlightDbContext(DbContextOptions options) : base(options)
     {
     }
+
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        base.OnConfiguring(optionsBuilder);
+        
+        if (!optionsBuilder.IsConfigured)
+        {
+            // activeer het gebruik van SQLite voor fall back
+            optionsBuilder.UseSqlite("Data Source=FlightManagementDb_EFCodeFirst.db");
+        }
+        optionsBuilder.LogTo(message => Debug.WriteLine(message), LogLevel.Information);
+    }
     
     public bool CreateDatabase(bool deleteIfExists = false)
     {
@@ -22,16 +34,6 @@ public class FlightDbContext : DbContext
             Database.EnsureDeleted();
         }
         return Database.EnsureCreated();
-    }
-
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {
-        if (!optionsBuilder.IsConfigured)
-        {
-            // activeer het gebruik van SQLite
-            optionsBuilder.UseSqlite("Data Source=FlightManagementDb_EFCodeFirst.db");
-        }
-        optionsBuilder.LogTo(message => Debug.WriteLine(message), LogLevel.Information);
     }
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
