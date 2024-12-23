@@ -19,9 +19,9 @@ public static class AirportExtensions
         else
         {
             sb.AppendLine("Flights: ");
-            foreach (var flight in airport.Flights)
+            foreach (var flightAirport in airport.Flights)
             {
-                sb.AppendLine($"Flight ID: {flight.FlightId}, Type: {flight.Type}, Departure: {flight.DepartureDateTime}");
+                sb.AppendLine($"Flight ID: {flightAirport.Flight.FlightId}, Type: {flightAirport.Flight.Type}, Departure: {flightAirport.Flight.DepartureDateTime}");
             }
         }
 

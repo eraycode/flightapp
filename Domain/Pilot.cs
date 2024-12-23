@@ -9,6 +9,5 @@ public class Pilot
     public int Age { get; set; }
     public decimal? FlightHours { get; set; }
     
-    [NotMapped]
     public ICollection<Flight> Flights { get; set; }
 }

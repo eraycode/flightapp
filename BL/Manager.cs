@@ -30,18 +30,18 @@ public class Manager : IManager
     
     public Flight AddFlight(Pilot pilot, DateTime departureDateTime, double duration, FlightType flightType, int airportOneId, int airportTwoId)
     {
-        Flight flight = new Flight { FlightId = 0, Pilot = pilot, DepartureDateTime = departureDateTime, Duration = duration, Type = flightType, Airports = new List<Airport>() };
-        flight.Airports.Add(this.GetAirport(airportOneId));
-        flight.Airports.Add(this.GetAirport(airportTwoId));
+        Flight flight = new Flight { FlightId = 0, Pilot = pilot, DepartureDateTime = departureDateTime, Duration = duration, Type = flightType, Airports = new List<FlightAirport>() };
+        flight.Airports.Add(new FlightAirport { Flight = flight, Airport = this.GetAirport(airportOneId), Role = AirportRole.Departure });
+        flight.Airports.Add(new FlightAirport { Flight = flight, Airport = this.GetAirport(airportTwoId), Role = AirportRole.Arrival });
         Validate(flight);
         Console.WriteLine("adding flight");
         _repo.CreateFlight(flight);
         return flight;
     }
     
-    public Airport GetAirport(int airportID)
+    public Airport GetAirport(int airportId)
     {
-        return _repo.ReadAirport(airportID);
+        return _repo.ReadAirport(airportId);
     }
     
     public IEnumerable<Airport> GetAllAirports()
@@ -56,7 +56,7 @@ public class Manager : IManager
     
     public Airport AddAirport(string name, string country, string code)
     {
-        Airport airport = new Airport { Name = name, AirportId = 0, Country = country, Code = code, Flights = new List<Flight>()};
+        Airport airport = new Airport { Name = name, AirportId = 0, Country = country, Code = code, Flights = new List<FlightAirport>()};
         Validate(airport);
         _repo.CreateAirport(airport);
         return airport;

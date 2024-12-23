@@ -4,20 +4,17 @@ namespace FlightManagement.BL.Domain;
 using System.ComponentModel.DataAnnotations;
 public class Flight : IValidatableObject
 {
-    // Navigation properties
     [Key]
     public int FlightId { get;  set; }
     
     [Required]
     [MinLength(2)]
-    [NotMapped]
-    public ICollection<Airport> Airports { get; set; }
+    public ICollection<FlightAirport> Airports { get; set; }
     
     [Required]
-    [NotMapped]
     public Pilot Pilot { get; set; }
 
-    // Scalar properties
+    [Required]
     public DateTime DepartureDateTime { get; set; }
     
     [Range(0, double.MaxValue)]

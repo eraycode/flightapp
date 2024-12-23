@@ -11,6 +11,8 @@ public class FlightDbContext : DbContext
     public DbSet<Airport> Airports { get; set; }
     public DbSet<Pilot> Pilots { get; set; }
     
+    public DbSet<FlightAirport> FlightAirports { get; set; }
+    
     public FlightDbContext(DbContextOptions options) : base(options)
     {
     }
@@ -38,11 +40,36 @@ public class FlightDbContext : DbContext
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
+        
         // Pilot zijn FlighHours was een Text veld in de database, maar moet een REAL veld zijn.
         modelBuilder.Entity<Pilot>()
             .Property(p => p.FlightHours)
             .HasColumnType("REAL");
+        
+        modelBuilder.Entity<FlightAirport>()
+            .Property<int>("fkFlightId");
+        modelBuilder.Entity<FlightAirport>()
+            .Property<int>("fkAirportId");
+        // Flight heeft meerdere Airports
+        modelBuilder.Entity<FlightAirport>()
+            .HasOne(fa => fa.Flight)
+            .WithMany(f => f.Airports)
+            .HasForeignKey("fkFlightId")
+            .IsRequired();
+        // Airport heeft meerdere Flights
+        modelBuilder.Entity<FlightAirport>()
+            .HasOne(fa => fa.Airport)
+            .WithMany(f => f.Flights)
+            .HasForeignKey("fkAirportId")
+            .IsRequired();
+        modelBuilder.Entity<FlightAirport>()
+            .HasKey("fkFlightId", "fkAirportId" ); // Composite key
 
-        base.OnModelCreating(modelBuilder);
+        // Flight heeft 1 Pilot,  die Pilot heeft meerdere Flights
+        modelBuilder.Entity<Flight>()
+            .HasOne(f => f.Pilot)
+            .WithMany(p => p.Flights)
+            .IsRequired();
     }
 }

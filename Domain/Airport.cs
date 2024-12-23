@@ -17,7 +17,6 @@ public class Airport
     public string Country { get;  set; }
     
     //relatie property
-    [NotMapped]
-    public ICollection<Flight> Flights { get;  set; }
+    public ICollection<FlightAirport> Flights { get;  set; }
     
 } 
