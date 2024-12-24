@@ -70,6 +70,21 @@ public class InMemoryRepository : IRepository
         return airport;
     }
 
+    public void CreateFlightAirport(FlightAirport flightAirport)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void DeleteFlightAirport(int flightId, int airportId)
+    {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<Airport> ReadAirportsOfFlight(int flightId)
+    {
+        throw new NotImplementedException();
+    }
+    
     public static void Seed()
     {
         // Test data + id's geinitialiseerd

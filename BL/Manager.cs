@@ -74,6 +74,21 @@ public class Manager : IManager
     {
         return _repo.ReadAllPilots();
     }
+    
+    public void AddFlightAirport(FlightAirport flightAirport)
+    {
+        _repo.CreateFlightAirport(flightAirport);
+    }
+    
+    public void DeleteFlightAirport(int flightId, int airportId)
+    {
+        _repo.DeleteFlightAirport(flightId, airportId);
+    }
+    
+    public IEnumerable<Airport> GetAirportsOfFlight(int flightId)
+    {
+        return _repo.ReadAirportsOfFlight(flightId);
+    }
 
     private void Validate(object model)
     {
