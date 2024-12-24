@@ -17,6 +17,6 @@ public class Airport
     public string Country { get;  set; }
     
     //relatie property
-    public ICollection<FlightAirport> Flights { get;  set; }
+    public ICollection<FlightAirport> FlightAirports { get;  set; }
     
 } 

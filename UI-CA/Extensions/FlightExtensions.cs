@@ -14,14 +14,14 @@ public static class FlightExtensions
         sb.AppendLine($"Duration: {flight.Duration} hours");
         sb.AppendLine($"Type: {flight.Type}");
 
-        if (flight.Airports == null || flight.Airports.Count == 0)
+        if (flight.FlightAirports == null || flight.FlightAirports.Count == 0)
         {
             sb.AppendLine("Airports: UNKNOWN");
         }
         else
         {
             sb.AppendLine("Airports: ");
-            foreach (var flightAirport in flight.Airports)
+            foreach (var flightAirport in flight.FlightAirports)
             {
                 sb.AppendLine($"{flightAirport.Airport.Code} {flightAirport.Airport.Name}, {flightAirport.Airport.Country}");
             }

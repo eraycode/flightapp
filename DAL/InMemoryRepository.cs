@@ -18,9 +18,9 @@ public class InMemoryRepository : IRepository
         return _flights.SingleOrDefault(f => f.FlightId == flightId);
     }
 
-    public IEnumerable<Flight> ReadAllFlights()
+    public IEnumerable<Flight> ReadAllFlightsWithPilot()
     {
-        return _flights;
+        throw new NotImplementedException();
     }
 
     public IEnumerable<Flight> ReadFlightsByTypeAndOrDate(FlightType? flightType, DateTime? dateTime)
@@ -49,10 +49,10 @@ public class InMemoryRepository : IRepository
     {
         return _airports.SingleOrDefault(a => a.AirportId == airportId);
     }
-
-    public IEnumerable<Airport> ReadAllAirports()
+    
+    public IEnumerable<Airport> ReadAllAirportsWithFlights()
     {
-        return _airports;
+        throw new NotImplementedException();
     }
 
     public IEnumerable<Airport> ReadAirportsByCountry(string country)
@@ -80,43 +80,43 @@ public class InMemoryRepository : IRepository
         Airport bru = new Airport
         {
             Name = "Brussels Airport", AirportId = 1, Country = "Belgium", Code = "BRU",
-            Flights = new List<FlightAirport>()
+            FlightAirports = new List<FlightAirport>()
         };
         Airport iga = new Airport
         {
             Name = "Istanbul Airport", AirportId = 2, Country = "Turkey", Code = "IGA",
-            Flights = new List<FlightAirport>()
+            FlightAirports = new List<FlightAirport>()
         };
         Airport dxb = new Airport
         {
             Name = "Dubai Airport", AirportId = 3, Country = "United Arab Emirates", Code = "DXB",
-            Flights = new List<FlightAirport>()
+            FlightAirports = new List<FlightAirport>()
         };
         Airport anr = new Airport
         {
             Name = "Antwerpen Airport", AirportId = 4, Country = "Belgium", Code = "ANR",
-            Flights = new List<FlightAirport>()
+            FlightAirports = new List<FlightAirport>()
         };
 
         Flight flight1 = new Flight
         {
             FlightId = 1, Pilot = pilot3, DepartureDateTime = new DateTime(2024, 9, 26, 0, 0, 0), Duration = 1.5,
-            Type = FlightType.Domestic, Airports = new List<FlightAirport>()
+            Type = FlightType.Domestic, FlightAirports = new List<FlightAirport>()
         };
         Flight flight2 = new Flight
         {
             FlightId = 2, Pilot = pilot2, DepartureDateTime = new DateTime(2024, 9, 27, 0, 0, 0), Duration = 2.5,
-            Type = FlightType.International, Airports = new List<FlightAirport>()
+            Type = FlightType.International, FlightAirports = new List<FlightAirport>()
         };
         Flight flight3 = new Flight
         {
             FlightId = 3, Pilot = pilot1, DepartureDateTime = new DateTime(2024, 9, 28, 00, 0, 0), Duration = 3.5,
-            Type = FlightType.Private, Airports = new List<FlightAirport>()
+            Type = FlightType.Private, FlightAirports = new List<FlightAirport>()
         };
         Flight flight4 = new Flight
         {
             FlightId = 4, Pilot = pilot2, DepartureDateTime = new DateTime(2024, 9, 28, 0, 0, 0), Duration = 3.5,
-            Type = FlightType.International, Airports = new List<FlightAirport>()
+            Type = FlightType.International, FlightAirports = new List<FlightAirport>()
         };
 
 
@@ -124,29 +124,38 @@ public class InMemoryRepository : IRepository
         // 26/09/2024 08:00
         // 1.5 hours
         // Domestic
-        flight1.Airports.Add(new FlightAirport { Flight = flight1, Airport = bru, Role = AirportRole.Departure });
-        flight1.Airports.Add(new FlightAirport { Flight = flight1, Airport = bru, Role = AirportRole.Arrival });
+        flight1.FlightAirports.Add(new FlightAirport { Flight = flight1, Airport = bru, Role = AirportRole.Departure });
+        flight1.FlightAirports.Add(new FlightAirport { Flight = flight1, Airport = anr, Role = AirportRole.Arrival });
+        bru.FlightAirports.Add(new FlightAirport { Flight = flight1, Airport = bru, Role = AirportRole.Departure });
+        anr.FlightAirports.Add(new FlightAirport { Flight = flight1, Airport = anr, Role = AirportRole.Arrival });
 
         // Dubai -> Istanbul
         // 27/09/2024 09:00
         // 2.5 hours
         // International
-        flight2.Airports.Add(new FlightAirport { Flight = flight2, Airport = dxb, Role = AirportRole.Departure });
-        flight2.Airports.Add(new FlightAirport { Flight = flight2, Airport = iga, Role = AirportRole.Arrival });
+        flight2.FlightAirports.Add(new FlightAirport { Flight = flight2, Airport = dxb, Role = AirportRole.Departure });
+        flight2.FlightAirports.Add(new FlightAirport { Flight = flight2, Airport = iga, Role = AirportRole.Arrival });
+        dxb.FlightAirports.Add(new FlightAirport { Flight = flight2, Airport = dxb, Role = AirportRole.Departure });
+        iga.FlightAirports.Add(new FlightAirport { Flight = flight2, Airport = iga, Role = AirportRole.Arrival });
 
         // Brussels -> Dubai
         // 28/09/2024 10:00
         // 3.5 hours
         // Private
-        flight3.Airports.Add(new FlightAirport { Flight = flight2, Airport = bru, Role = AirportRole.Departure });
-        flight3.Airports.Add(new FlightAirport { Flight = flight2, Airport = dxb, Role = AirportRole.Arrival });
+        flight3.FlightAirports.Add(new FlightAirport { Flight = flight2, Airport = bru, Role = AirportRole.Departure });
+        flight3.FlightAirports.Add(new FlightAirport { Flight = flight2, Airport = dxb, Role = AirportRole.Arrival });
+        bru.FlightAirports.Add(new FlightAirport { Flight = flight3, Airport = bru, Role = AirportRole.Departure });
+        dxb.FlightAirports.Add(new FlightAirport { Flight = flight3, Airport = dxb, Role = AirportRole.Arrival });
+        
 
         // Antwerp -> Istanbul
         // 28/09/2024 11:00
         // 3.5 hours
         // International
-        flight4.Airports.Add(new FlightAirport { Flight = flight4, Airport = anr, Role = AirportRole.Departure });
-        flight4.Airports.Add(new FlightAirport { Flight = flight4, Airport = iga, Role = AirportRole.Arrival });
+        flight4.FlightAirports.Add(new FlightAirport { Flight = flight4, Airport = anr, Role = AirportRole.Departure });
+        flight4.FlightAirports.Add(new FlightAirport { Flight = flight4, Airport = iga, Role = AirportRole.Arrival });
+        anr.FlightAirports.Add(new FlightAirport { Flight = flight4, Airport = anr, Role = AirportRole.Departure });
+        iga.FlightAirports.Add(new FlightAirport { Flight = flight4, Airport = iga, Role = AirportRole.Arrival });
 
         _airports.Add(bru);
         _airports.Add(iga);

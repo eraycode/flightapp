@@ -9,7 +9,7 @@ public class Flight : IValidatableObject
     
     [Required]
     [MinLength(2)]
-    public ICollection<FlightAirport> Airports { get; set; }
+    public ICollection<FlightAirport> FlightAirports { get; set; }
     
     [Required]
     public Pilot Pilot { get; set; }

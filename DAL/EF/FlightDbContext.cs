@@ -54,13 +54,13 @@ public class FlightDbContext : DbContext
         // Flight heeft meerdere Airports
         modelBuilder.Entity<FlightAirport>()
             .HasOne(fa => fa.Flight)
-            .WithMany(f => f.Airports)
+            .WithMany(f => f.FlightAirports)
             .HasForeignKey("fkFlightId")
             .IsRequired();
         // Airport heeft meerdere Flights
         modelBuilder.Entity<FlightAirport>()
             .HasOne(fa => fa.Airport)
-            .WithMany(f => f.Flights)
+            .WithMany(f => f.FlightAirports)
             .HasForeignKey("fkAirportId")
             .IsRequired();
         modelBuilder.Entity<FlightAirport>()

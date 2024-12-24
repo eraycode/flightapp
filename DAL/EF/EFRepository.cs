@@ -1,16 +1,18 @@
 ﻿using FlightManagement.BL.Domain;
+using Microsoft.EntityFrameworkCore;
+
 namespace FlightManagement.DAL.EF;
 
 public class EFRepository : IRepository
 {
     private readonly FlightDbContext _context;
-     
+
     public EFRepository(FlightDbContext context)
     {
         _context = context;
     }
-    
-    public Flight ReadFlight(int flightId)  
+
+    public Flight ReadFlight(int flightId)
     {
         return _context.Flights.Find(flightId);
     }
@@ -23,7 +25,7 @@ public class EFRepository : IRepository
     public IEnumerable<Flight> ReadFlightsByTypeAndOrDate(FlightType? flightType = null, DateTime? date = null)
     {
         IQueryable<Flight> query = _context.Flights.AsQueryable();
-        
+
         if (flightType.HasValue)
         {
             query = query.Where(f => f.Type == flightType.Value);
@@ -33,7 +35,7 @@ public class EFRepository : IRepository
         {
             query = query.Where(f => f.DepartureDateTime.Date == date.Value.Date);
         }
-        
+
         return query.ToList();
     }
 
@@ -41,7 +43,7 @@ public class EFRepository : IRepository
     {
         _context.Flights.Add(flight);
         _context.SaveChanges();
-        
+
         return flight;
     }
 
@@ -56,6 +58,20 @@ public class EFRepository : IRepository
         return airport.ToList();
     }
 
+    public IEnumerable<Airport> ReadAllAirportsWithFlights()
+    {
+        return _context.Airports.Include(a => a.FlightAirports)
+            .ThenInclude(fa => fa.Flight)
+            .ThenInclude(f => f.Pilot)
+            .ToList();
+    }
+
+    public IEnumerable<Flight> ReadAllFlightsWithPilot()
+    {
+        return _context.Flights.Include(f => f.Pilot)
+            .ToList();
+    }
+
     public IEnumerable<Airport> ReadAirportsByCountry(string country)
     {
         return _context.Airports
@@ -67,10 +83,10 @@ public class EFRepository : IRepository
     {
         _context.Airports.Add(airport);
         _context.SaveChanges();
-        
+
         return airport;
     }
-    
+
     public IEnumerable<Pilot> ReadAllPilots()
     {
         return _context.Pilots.ToList();
