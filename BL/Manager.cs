@@ -23,6 +23,11 @@ public class Manager : IManager
         return _repo.ReadAllFlightsWithPilot();
     }
 
+    public IEnumerable<Flight> GetALlFlights()
+    {
+        return _repo.ReadAllFlights();
+    }
+
     public IEnumerable<Flight> GetFlightsByTypeAndOrDate(FlightType? flightType, DateTime? date)
     {
         return _repo.ReadFlightsByTypeAndOrDate(flightType, date);
@@ -74,17 +79,23 @@ public class Manager : IManager
     {
         return _repo.ReadAllPilots();
     }
-    
-    public void AddFlightAirport(FlightAirport flightAirport)
+
+    public void AddFlightToAirport(int flightid, int airportId, int airportRole)
     {
+        FlightAirport flightAirport = new FlightAirport
+        {
+            Flight = this.GetFlight(flightid),
+            Airport = this.GetAirport(airportId),
+            Role = airportRole == 1 ? AirportRole.Departure : AirportRole.Arrival
+        };
         _repo.CreateFlightAirport(flightAirport);
     }
-    
-    public void DeleteFlightAirport(int flightId, int airportId)
+
+    public void RemoveFlightAirport(int flightId, int airportId)
     {
         _repo.DeleteFlightAirport(flightId, airportId);
     }
-    
+
     public IEnumerable<Airport> GetAirportsOfFlight(int flightId)
     {
         return _repo.ReadAirportsOfFlight(flightId);

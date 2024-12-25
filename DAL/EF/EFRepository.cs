@@ -62,7 +62,7 @@ public class EFRepository : IRepository
 
     public IEnumerable<Flight> ReadAllFlightsWithPilot()
     {
-        // deze implementatie in comment laad enkel de Pilot en niet de airports niet in die ik graag zou weergeven
+        // de implementatie in comment laad enkel de Pilot en niet de airports niet in die ik graag zou weergeven
         // bij het printen van een Flight
         // return _context.Flights.Include(f => f.Pilot)
         //    .ToList();
@@ -91,7 +91,7 @@ public class EFRepository : IRepository
     {
         return _context.Pilots.ToList();
     }
-    
+
     public void CreateFlightAirport(FlightAirport flightAirport)
     {
         _context.FlightAirports.Add(flightAirport);
@@ -100,12 +100,9 @@ public class EFRepository : IRepository
 
     public void DeleteFlightAirport(int flightId, int airportId)
     {
-        FlightAirport flightAirport = _context.FlightAirports.Find(flightId, airportId);
-        if (flightAirport != null)
-        {
-            _context.FlightAirports.Remove(flightAirport);
-            _context.SaveChanges();
-        }
+        var faToDelete = _context.FlightAirports.Find(flightId, airportId);
+        _context.FlightAirports.Remove(faToDelete);
+        _context.SaveChanges();
     }
 
     public IEnumerable<Airport> ReadAirportsOfFlight(int flightId)

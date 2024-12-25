@@ -8,6 +8,6 @@ public class Pilot
     public string Name { get; set; }
     public int Age { get; set; }
     public decimal? FlightHours { get; set; }
-    
+
     public ICollection<Flight> Flights { get; set; }
 }

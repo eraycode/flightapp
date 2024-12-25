@@ -6,56 +6,61 @@ public static class DataSeeder
 {
     public static void Seed(FlightDbContext context)
     {
-        Pilot pilot1 = new Pilot { PilotId = 1, Name = "Eray Zati", Age = 19, FlightHours = 100, Flights = new List<Flight>() };
-        Pilot pilot2 = new Pilot { PilotId = 2, Name = "Brad Pitt", Age = 28, FlightHours = 800, Flights = new List<Flight>() };
-        Pilot pilot3 = new Pilot { PilotId = 3, Name = "Arda Güler", Age = 19, FlightHours = 400, Flights = new List<Flight>() };
-        Pilot pilot4 = new Pilot { PilotId = 4, Name = "Walid ElYahyaoui", Age = 20, FlightHours = 200, Flights = new List<Flight>() };
-        Pilot pilot5 = new Pilot { PilotId = 5, Name = "Jens Van den Broeck", Age = 21, FlightHours = 300, Flights = new List<Flight>() };
+        Pilot eray = new Pilot
+            { Name = "Eray Zati", Age = 19, FlightHours = 100, Flights = new List<Flight>() };
+        Pilot bradpitt = new Pilot
+            { Name = "Brad Pitt", Age = 28, FlightHours = 800, Flights = new List<Flight>() };
+        Pilot arda = new Pilot
+            {Name = "Arda Güler", Age = 19, FlightHours = 400, Flights = new List<Flight>() };
+        Pilot walid = new Pilot
+            { Name = "Walid ElYahyaoui", Age = 20, FlightHours = 200, Flights = new List<Flight>() };
+        Pilot john = new Pilot
+            { Name = "John Cena", Age = 21, FlightHours = 300, Flights = new List<Flight>() };
 
         Airport bru = new Airport
         {
-            Name = "Brussels Airport", AirportId = 1, Country = "Belgium", Code = "BRU",
+            Name = "Brussels Airport", Country = "Belgium", Code = "BRU",
             FlightAirports = new List<FlightAirport>()
         };
         Airport iga = new Airport
         {
-            Name = "Istanbul Airport", AirportId = 2, Country = "Turkey", Code = "IGA",
+            Name = "Istanbul Airport", Country = "Turkey", Code = "IGA",
             FlightAirports = new List<FlightAirport>()
         };
         Airport dxb = new Airport
         {
-            Name = "Dubai Airport", AirportId = 3, Country = "United Arab Emirates", Code = "DXB",
+            Name = "Dubai Airport", Country = "United Arab Emirates", Code = "DXB",
             FlightAirports = new List<FlightAirport>()
         };
         Airport anr = new Airport
         {
-            Name = "Antwerpen Airport", AirportId = 4, Country = "Belgium", Code = "ANR",
+            Name = "Antwerpen Airport", Country = "Belgium", Code = "ANR",
             FlightAirports = new List<FlightAirport>()
         };
 
         Flight flight1 = new Flight
         {
-            FlightId = 1, Pilot = pilot3, DepartureDateTime = new DateTime(2024, 9, 26, 8, 0, 0), Duration = 1.5,
+            Pilot = arda, DepartureDateTime = new DateTime(2024, 9, 26, 8, 0, 0), Duration = 1.5,
             Type = FlightType.Domestic, FlightAirports = new List<FlightAirport>()
         };
         Flight flight2 = new Flight
         {
-            FlightId = 2, Pilot = pilot2, DepartureDateTime = new DateTime(2024, 9, 27, 9, 0, 0), Duration = 2.5,
+            Pilot = bradpitt, DepartureDateTime = new DateTime(2024, 9, 27, 9, 0, 0), Duration = 2.5,
             Type = FlightType.International, FlightAirports = new List<FlightAirport>()
         };
         Flight flight3 = new Flight
         {
-            FlightId = 3, Pilot = pilot1, DepartureDateTime = new DateTime(2024, 9, 28, 10, 0, 0), Duration = 3.5,
+            Pilot = eray, DepartureDateTime = new DateTime(2024, 9, 28, 10, 0, 0), Duration = 3.5,
             Type = FlightType.Private, FlightAirports = new List<FlightAirport>()
         };
         Flight flight4 = new Flight
         {
-            FlightId = 4, Pilot = pilot4, DepartureDateTime = new DateTime(2024, 9, 28, 11, 0, 0), Duration = 3.5,
+            Pilot = walid, DepartureDateTime = new DateTime(2024, 9, 28, 11, 0, 0), Duration = 3.5,
             Type = FlightType.International, FlightAirports = new List<FlightAirport>()
         };
         Flight flight5 = new Flight
         {
-            FlightId = 5, Pilot = pilot5, DepartureDateTime = new DateTime(2024, 9, 29, 12, 0, 0), Duration = 3.25,
+            Pilot = john, DepartureDateTime = new DateTime(2024, 9, 29, 12, 0, 0), Duration = 3.25,
             Type = FlightType.International, FlightAirports = new List<FlightAirport>()
         };
 
@@ -68,7 +73,7 @@ public static class DataSeeder
 
         flight1.FlightAirports.Add(flight1Departure);
         flight1.FlightAirports.Add(flight1Arrival);
-        pilot1.Flights.Add(flight1);
+        eray.Flights.Add(flight1);
 
         // Dubai -> Istanbul
         // 27/09/2024 09:00
@@ -99,7 +104,7 @@ public static class DataSeeder
 
         flight4.FlightAirports.Add(flight4Departure);
         flight4.FlightAirports.Add(flight4Arrival);
-        
+
         // Istanbul -> Dubai
         // 28/09/2024 12:00
         // 3.5 hours
@@ -112,8 +117,9 @@ public static class DataSeeder
 
         context.Airports.AddRange(bru, iga, dxb, anr);
         context.Flights.AddRange(flight1, flight2, flight3, flight4, flight5);
-        context.Pilots.AddRange(pilot1, pilot2, pilot3, pilot4, pilot5);
-        context.FlightAirports.AddRange(flight1Departure, flight1Arrival, flight2Departure, flight2Arrival, flight3Departure, flight3Arrival, flight4Departure, flight4Arrival, flight5Departure, flight5Arrival);
+        context.Pilots.AddRange(eray, bradpitt, arda, walid, john);
+        context.FlightAirports.AddRange(flight1Departure, flight1Arrival, flight2Departure, flight2Arrival,
+            flight3Departure, flight3Arrival, flight4Departure, flight4Arrival, flight5Departure, flight5Arrival);
 
         context.SaveChanges();
         context.ChangeTracker.Clear();

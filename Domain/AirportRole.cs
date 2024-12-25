@@ -2,5 +2,6 @@
 
 public enum AirportRole
 {
-    Departure, Arrival
+    Departure,
+    Arrival
 }

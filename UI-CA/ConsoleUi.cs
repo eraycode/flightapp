@@ -86,7 +86,7 @@ public class ConsoleUi
         Console.Write("Choice (0-6): ");
 
         string input = Console.ReadLine();
-        if (!int.TryParse(input, out int choice) || choice < 0 || choice > 8)
+        if (!Int32.TryParse(input, out int choice) || choice < 0 || choice > 8)
         {
             throw new ValidationException("Invalid menu choice. Please enter a number between 0 and 6.");
         }
@@ -98,15 +98,14 @@ public class ConsoleUi
     {
         Console.WriteLine("Which flight would you like to add an airport to?");
         Console.WriteLine("============");
-        foreach (var flight in _flightManager.GetAllFlightsWithPilot())
+        foreach (var flight in _flightManager.GetALlFlights())
         {
-            Console.WriteLine(
-                $"[{flight.FlightId}] {flight.DepartureDateTime} {flight.FlightAirports.First().Airport.Name} => {flight.FlightAirports.Last().Airport.Name}");
+            Console.WriteLine($"[{flight.FlightId}] {flight.DepartureDateTime}");
             Console.WriteLine("-------------");
         }
 
         Console.WriteLine("Enter the flight ID to add an airport to: ");
-        if (!int.TryParse(Console.ReadLine(), out int flightId))
+        if (!Int32.TryParse(Console.ReadLine(), out int flightId))
         {
             Console.WriteLine("Invalid flight ID. Please enter a valid flight ID.");
             return;
@@ -118,63 +117,60 @@ public class ConsoleUi
             Console.WriteLine($"[{airport.AirportId}] {airport.Name}");
         }
 
-        if (!int.TryParse(Console.ReadLine(), out int airportID))
+        if (!Int32.TryParse(Console.ReadLine(), out int airportId))
         {
             Console.WriteLine("Invalid airport ID. Please enter a valid airport ID.");
             return;
         }
 
         Console.WriteLine("Choose the role of the airport (1 for Departure, 2 for Arrival): ");
-        if (!int.TryParse(Console.ReadLine(), out int role) || role < 1 || role > 2)
+        if (!Int32.TryParse(Console.ReadLine(), out int role) || role < 1 || role > 2)
         {
             Console.WriteLine("Invalid role. Please enter a valid role (1 for Departure, 2 for Arrival).");
             return;
         }
-        
-        // TODO: Add airport to flight by making FlightAirport object
-        FlightAirport flightAirport = new FlightAirport
-        {
-            Flight = _flightManager.GetFlight(flightId),
-            Airport = _flightManager.GetAirport(airportID),
-            Role = role == 1 ? AirportRole.Departure : AirportRole.Arrival
-        };
-        
-        _flightManager.AddFlightAirport(flightAirport);
+
+        _flightManager.AddFlightToAirport(flightId, airportId, role);
     }
 
     private void RemoveAirportFromFlight()
     {
-        Console.WriteLine("Which flight would you like to remove an airport to?");
+        List<Flight> flights = _flightManager.GetALlFlights().ToList();
+
+        Console.WriteLine("Which flight would you like to remove an airport from?");
         Console.WriteLine("============");
-        foreach (var flight in _flightManager.GetAllFlightsWithPilot())
+        for (int i = 1; i <= flights.Count; i++)
         {
-            Console.WriteLine(
-                $"[{flight.FlightId}] {flight.DepartureDateTime} {flight.FlightAirports.First().Airport.Name} => {flight.FlightAirports.Last().Airport.Name}");
-            Console.WriteLine("-------------");
+            Console.WriteLine($"[{i}] {flights[i - 1].DepartureDateTime}");
         }
 
         Console.WriteLine("Enter the flight ID to remove an airport from: ");
-        if (!int.TryParse(Console.ReadLine(), out int flightId))
+        if (!Int32.TryParse(Console.ReadLine(), out int flightChoiceInput))
         {
             Console.WriteLine("Invalid flight ID. Please enter a valid flight ID.");
             return;
         }
 
-        Console.WriteLine("Choose an airport to remove to flight " + flightId);
-        foreach (var airport in _flightManager.GetAirportsOfFlight(flightId))
+        Flight flight = flights[flightChoiceInput - 1];
+
+        List<Airport> airportsOfFlight = _flightManager.GetAirportsOfFlight(flight.FlightId).ToList();
+
+        for (int i = 1; i <= airportsOfFlight.Count; i++)
         {
-            Console.WriteLine($"[{airport.AirportId}] {airport.Name}");
+            Console.WriteLine($"[{i}] {airportsOfFlight[i - 1].Name}");
         }
 
-        Console.WriteLine("Enter the airport to remove: ");
-        if (!int.TryParse(Console.ReadLine(), out int airportID))
+        Console.WriteLine("Choose which airport to remove from flight: ");
+        if (!Int32.TryParse(Console.ReadLine(), out int airportChoiceInput))
         {
             Console.WriteLine("Invalid airport ID. Please enter a valid airport ID.");
             return;
         }
 
-        // TODO: Remove relation of an airport to a flight
-        _flightManager.DeleteFlightAirport(flightId, airportID);
+        Airport airport = airportsOfFlight[airportChoiceInput - 1];
+
+        _flightManager.RemoveFlightAirport(flight.FlightId, airport.AirportId);
+        Console.WriteLine("Airport " + airport.Code + " removed from flight " + flight.FlightId + " successfully.");
     }
 
     private void ShowAllAirports()
@@ -188,8 +184,6 @@ public class ConsoleUi
             Console.WriteLine(airport.ToStringExtension());
             Console.WriteLine("-------------");
         }
-
-        Console.WriteLine("=============");
     }
 
 
@@ -278,9 +272,8 @@ public class ConsoleUi
 
         if (type == null && date == null)
         {
-            Console.WriteLine("You must provide at least one search criterion: type or date.");
-            Console.ReadLine();
-            return;
+            Console.WriteLine("No criteria provided, showing all flights:");
+            _flightManager.GetAllFlightsWithPilot();
         }
 
         Console.WriteLine("--------");
@@ -315,7 +308,7 @@ public class ConsoleUi
                 }
 
                 Console.WriteLine("Enter pilot ID: ");
-                if (!int.TryParse(Console.ReadLine(), out int pilotId) || !pilots.Any(p => p.PilotId == pilotId))
+                if (!Int32.TryParse(Console.ReadLine(), out int pilotId) || !pilots.Any(p => p.PilotId == pilotId))
                 {
                     Console.WriteLine("Invalid pilot ID. Please enter a valid pilot ID.");
                     continue;
@@ -329,7 +322,7 @@ public class ConsoleUi
                 }
 
                 Console.WriteLine("Enter the ID of the first airport: ");
-                if (!int.TryParse(Console.ReadLine(), out int airportOneId) ||
+                if (!Int32.TryParse(Console.ReadLine(), out int airportOneId) ||
                     _flightManager.GetAirport(airportOneId) == null)
                 {
                     Console.WriteLine("Invalid airport ID. Please enter a valid airport ID.");
@@ -337,7 +330,7 @@ public class ConsoleUi
                 }
 
                 Console.WriteLine("Enter the ID of the second airport: ");
-                if (!int.TryParse(Console.ReadLine(), out int airportTwoId) ||
+                if (!Int32.TryParse(Console.ReadLine(), out int airportTwoId) ||
                     _flightManager.GetAirport(airportTwoId) == null)
                 {
                     Console.WriteLine("Invalid airport ID. Please enter a valid airport ID.");
@@ -345,11 +338,20 @@ public class ConsoleUi
                 }
 
 
-                Console.WriteLine("Enter departure date (yyyy-MM-dd): ");
-                if (!DateTime.TryParse(Console.ReadLine(), out DateTime departureDateTime))
+                Console.WriteLine("Enter departure date (yyyy-MM-dd or yyyy-MM-dd HH:mm): ");
+                string dateInput = Console.ReadLine();
+                if (!DateTime.TryParse(dateInput, out DateTime departureDateTime))
                 {
-                    Console.WriteLine("Invalid date format. Please enter a valid date.");
-                    continue;
+                    if (DateTime.TryParseExact(dateInput, "yyyy-MM-dd", null, System.Globalization.DateTimeStyles.None,
+                            out DateTime dateOnly))
+                    {
+                        departureDateTime = dateOnly;
+                    }
+                    else
+                    {
+                        Console.WriteLine("Invalid date format. Please enter a valid date.");
+                        continue;
+                    }
                 }
 
                 Console.WriteLine("Enter duration (hours) with a comma : ");

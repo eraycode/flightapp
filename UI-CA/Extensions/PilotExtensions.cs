@@ -22,7 +22,8 @@ public static class PilotExtensions
             sb.AppendLine("Flights: ");
             foreach (var flight in pilot.Flights)
             {
-                sb.AppendLine($"Flight ID: {flight.FlightId}, Type: {flight.Type}, Departure: {flight.DepartureDateTime}");
+                sb.AppendLine(
+                    $"Flight ID: {flight.FlightId}, Type: {flight.Type}, Departure: {flight.DepartureDateTime}");
             }
         }
 

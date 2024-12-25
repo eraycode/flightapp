@@ -5,18 +5,12 @@ namespace FlightManagement.BL.Domain;
 
 public class Airport
 {
-    [Required]
-    [StringLength(50)]
-    public string Name { get; set; }
-    [Key]
-    public int AirportId { get;  set; }
-    
-    [RegularExpression("^[A-Z]{3}$")]
-    public string Code { get;  set; }
-    [Required]
-    public string Country { get;  set; }
-    
+    [Required] [StringLength(50)] public string Name { get; set; }
+    [Key] public int AirportId { get; set; }
+
+    [RegularExpression("^[A-Z]{3}$")] public string Code { get; set; }
+    [Required] public string Country { get; set; }
+
     //relatie property
-    public ICollection<FlightAirport> FlightAirports { get;  set; }
-    
-} 
+    public ICollection<FlightAirport> FlightAirports { get; set; }
+}

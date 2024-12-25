@@ -21,9 +21,17 @@ public static class FlightExtensions
         else
         {
             sb.AppendLine("Airports: ");
-            foreach (var flightAirport in flight.FlightAirports)
+            var flightAirportsList = flight.FlightAirports.ToList();
+            for (int i = 0; i < flightAirportsList.Count; i++)
             {
-                sb.AppendLine($"{flightAirport.Airport.Code} {flightAirport.Airport.Name}, {flightAirport.Airport.Country}");
+                var flightAirport = flightAirportsList[i];
+                sb.Append($"{flightAirport.Airport.Name}, {flightAirport.Airport.Country}");
+                if (i < flightAirportsList.Count - 1)
+                {
+                    sb.Append(" -> ");
+                }
+
+                sb.AppendLine();
             }
         }
 

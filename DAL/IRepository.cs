@@ -4,14 +4,15 @@ namespace FlightManagement.DAL;
 
 public interface IRepository
 {
-    Flight ReadFlight(int flightID);
+    Flight ReadFlight(int flightId);
     IEnumerable<Airport> ReadAllAirportsWithFlights();
 
     IEnumerable<Flight> ReadAllFlightsWithPilot();
+    IEnumerable<Flight> ReadAllFlights();
     IEnumerable<Flight> ReadFlightsByTypeAndOrDate(FlightType? flightType, DateTime? date);
     Flight CreateFlight(Flight flight);
 
-    Airport ReadAirport(int airportID);
+    Airport ReadAirport(int airportId);
     IEnumerable<Airport> ReadAirportsByCountry(string country);
     Airport CreateAirport(Airport airport);
 

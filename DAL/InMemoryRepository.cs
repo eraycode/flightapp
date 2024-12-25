@@ -23,6 +23,10 @@ public class InMemoryRepository : IRepository
         throw new NotImplementedException();
     }
 
+    public IEnumerable<Flight> ReadAllFlights()
+    {
+        return _flights;
+    }
     public IEnumerable<Flight> ReadFlightsByTypeAndOrDate(FlightType? flightType, DateTime? dateTime)
     {
         if (flightType == null && dateTime == null)
@@ -49,7 +53,7 @@ public class InMemoryRepository : IRepository
     {
         return _airports.SingleOrDefault(a => a.AirportId == airportId);
     }
-    
+
     public IEnumerable<Airport> ReadAllAirportsWithFlights()
     {
         throw new NotImplementedException();
@@ -84,7 +88,7 @@ public class InMemoryRepository : IRepository
     {
         throw new NotImplementedException();
     }
-    
+
     public static void Seed()
     {
         // Test data + id's geinitialiseerd
@@ -161,7 +165,7 @@ public class InMemoryRepository : IRepository
         flight3.FlightAirports.Add(new FlightAirport { Flight = flight2, Airport = dxb, Role = AirportRole.Arrival });
         bru.FlightAirports.Add(new FlightAirport { Flight = flight3, Airport = bru, Role = AirportRole.Departure });
         dxb.FlightAirports.Add(new FlightAirport { Flight = flight3, Airport = dxb, Role = AirportRole.Arrival });
-        
+
 
         // Antwerp -> Istanbul
         // 28/09/2024 11:00
