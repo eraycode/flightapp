@@ -1,0 +1,20 @@
+﻿@model Airport
+
+@{
+    ViewBag.Title = "Airport " + @Model.AirportId;
+    Layout = "_Layout";
+}
+<body>
+<div class="container">
+    <h2>Flight @Model.Code Details </h2>
+    <p>
+        <strong>Code</strong> @Model.Code
+    </p>
+    <p>
+        <strong>Name</strong> @Model.Name
+    </p>
+    <p>
+        <strong>Country</strong> @Model.Country
+    </p>
+</div>
+</body>

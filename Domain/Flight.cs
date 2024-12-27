@@ -8,9 +8,11 @@ public class Flight : IValidatableObject
 {
     [Key] public int FlightId { get; set; }
 
-    [Required] [MinLength(2)] public ICollection<FlightAirport> FlightAirports { get; set; }
+    [MaxLength(2)] 
+    public ICollection<FlightAirport> FlightAirports { get; set; }
 
-    [Required] public Pilot Pilot { get; set; }
+    [Required]
+    public Pilot Pilot { get; set; }
 
     [Required] public DateTime DepartureDateTime { get; set; }
 

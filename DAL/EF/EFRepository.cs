@@ -14,7 +14,15 @@ public class EFRepository : IRepository
 
     public Flight ReadFlight(int flightId)
     {
-        return _context.Flights.Find(flightId);
+        return _context.Flights.Find(flightId); 
+    }
+    
+    public Flight ReadFlightWithAirports(int flightId)
+    {
+        return _context.Flights
+            .Include(f => f.FlightAirports)
+            .ThenInclude(fa => fa.Airport)
+            .FirstOrDefault(f => f.FlightId == flightId);
     }
 
     public IEnumerable<Flight> ReadAllFlights()

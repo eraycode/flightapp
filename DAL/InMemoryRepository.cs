@@ -18,6 +18,10 @@ public class InMemoryRepository : IRepository
         return _flights.SingleOrDefault(f => f.FlightId == flightId);
     }
 
+    public Flight ReadFlightWithAirports(int flightId)
+    {
+        throw new NotImplementedException();
+    }
     public IEnumerable<Flight> ReadAllFlightsWithPilot()
     {
         throw new NotImplementedException();

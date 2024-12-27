@@ -98,7 +98,7 @@ public class ConsoleUi
     {
         Console.WriteLine("Which flight would you like to add an airport to?");
         Console.WriteLine("============");
-        foreach (var flight in _flightManager.GetALlFlights())
+        foreach (var flight in _flightManager.GetAllFlights())
         {
             Console.WriteLine($"[{flight.FlightId}] {flight.DepartureDateTime}");
             Console.WriteLine("-------------");
@@ -135,7 +135,7 @@ public class ConsoleUi
 
     private void RemoveAirportFromFlight()
     {
-        List<Flight> flights = _flightManager.GetALlFlights().ToList();
+        List<Flight> flights = _flightManager.GetAllFlights().ToList();
 
         Console.WriteLine("Which flight would you like to remove an airport from?");
         Console.WriteLine("============");

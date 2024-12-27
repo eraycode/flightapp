@@ -1,0 +1,35 @@
+﻿@model  IEnumerable<Flight>
+
+@{
+    ViewBag.Title = "All Flights";
+    Layout = "_Layout";
+}
+
+<h3>All Flights</h3>
+<table class="table">
+    <thead>
+    <tr>
+        <th>
+            <h2>Type</h2>
+        </th>
+        <th>Departure Time</th>
+        <th>Duration</th>
+        <th>
+            <a>Details</a>
+        </th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var flight in Model)
+    {
+        <tr>
+            <td>@flight.Type</td>
+            <td>@flight.DepartureDateTime.ToString("dd/MM/yyyy HH:mm")</td>
+            <td>@flight.Duration h</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@flight.FlightId">Details</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

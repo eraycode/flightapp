@@ -1,0 +1,41 @@
+﻿@model Flight
+
+@{
+    ViewBag.Title = "Flight " + @Model.FlightId;
+    Layout = "_Layout";
+}
+<body>
+<div class="container">
+    <h2>Flight @Model.FlightId Details </h2>
+    <p><strong>Type</strong> @Model.Type</p>
+    <p><strong>Time</strong> @Model.DepartureDateTime.ToString("dd/MM/yyyy HH:mm")</p>
+    <p><strong>Duration</strong> @Model.Duration h</p>
+</div>
+
+<h2>Airports</h2>
+<table class="table">
+    <thead>
+    <tr>
+        <th>Role</th>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Country</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var flightAirport in Model.FlightAirports)
+    {
+        <tr>
+            <td>@flightAirport.Role</td>
+            <td>@flightAirport.Airport.Code</td>
+            <td>@flightAirport.Airport.Name</td>
+            <td>@flightAirport.Airport.Country</td>
+            <td>
+                <a asp-controller="Airport" asp-action="Details" asp-route-id="@flightAirport.Airport.AirportId">Details</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</body>

@@ -18,12 +18,17 @@ public class Manager : IManager
         return _repo.ReadFlight(flightId);
     }
 
+    public Flight GetFlightWithAirports(int flightId)
+    {
+        return _repo.ReadFlightWithAirports(flightId);
+    }
+
     public IEnumerable<Flight> GetAllFlightsWithPilot()
     {
         return _repo.ReadAllFlightsWithPilot();
     }
 
-    public IEnumerable<Flight> GetALlFlights()
+    public IEnumerable<Flight> GetAllFlights()
     {
         return _repo.ReadAllFlights();
     }
@@ -38,7 +43,7 @@ public class Manager : IManager
     {
         Flight flight = new Flight
         {
-            FlightId = 0, Pilot = pilot, DepartureDateTime = departureDateTime, Duration = duration, Type = flightType,
+            Pilot = pilot, DepartureDateTime = departureDateTime, Duration = duration, Type = flightType,
             FlightAirports = new List<FlightAirport>()
         };
         flight.FlightAirports.Add(new FlightAirport
@@ -47,6 +52,16 @@ public class Manager : IManager
             { Flight = flight, Airport = this.GetAirport(airportTwoId), Role = AirportRole.Arrival });
         Validate(flight);
         Console.WriteLine("adding flight");
+        _repo.CreateFlight(flight);
+        return flight;
+    }
+
+    public Flight AddFlight(FlightType flightType, DateTime departureDateTime, double duration)
+    {
+        Flight flight = new Flight
+        {
+            DepartureDateTime = departureDateTime, Duration = duration, Type = flightType
+        };
         _repo.CreateFlight(flight);
         return flight;
     }
