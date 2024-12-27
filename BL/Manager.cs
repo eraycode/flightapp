@@ -56,13 +56,14 @@ public class Manager : IManager
         return flight;
     }
 
-    public Flight AddFlight(FlightType flightType, DateTime departureDateTime, double duration)
+    public Flight AddFlight(Pilot pilot, FlightType flightType, DateTime departureDateTime, double duration)
     {
         Flight flight = new Flight
         {
-            DepartureDateTime = departureDateTime, Duration = duration, Type = flightType
+            Pilot = pilot, DepartureDateTime = departureDateTime, Duration = duration, Type = flightType
         };
         _repo.CreateFlight(flight);
+        Validate(flight);
         return flight;
     }
 
@@ -71,6 +72,10 @@ public class Manager : IManager
         return _repo.ReadAirport(airportId);
     }
 
+    public Pilot GetPilotById(int pilotId)
+    {
+        return _repo.ReadPilotById(pilotId);
+    }
     public IEnumerable<Airport> GetAllAirportsWithFlights()
     {
         return _repo.ReadAllAirportsWithFlights();

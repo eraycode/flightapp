@@ -21,4 +21,5 @@ public interface IRepository
     void CreateFlightAirport(FlightAirport flightAirport);
     void DeleteFlightAirport(int flightId, int airportId);
     IEnumerable<Airport> ReadAirportsOfFlight(int flightId);
+    Pilot ReadPilotById(int pilotId);
 }

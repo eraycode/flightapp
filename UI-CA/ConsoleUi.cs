@@ -296,7 +296,6 @@ public class ConsoleUi
     public void AddFlight()
     {
         List<Pilot> pilots = _flightManager.GetAllPilots().ToList();
-        List<Airport> airports = _flightManager.GetAllAirportsWithFlights().ToList();
         while (true)
         {
             try
@@ -314,30 +313,6 @@ public class ConsoleUi
                     continue;
                 }
 
-
-                Console.WriteLine("Available Airports:");
-                foreach (var airport in airports)
-                {
-                    Console.WriteLine($"ID: {airport.AirportId}, Name: {airport.Name}");
-                }
-
-                Console.WriteLine("Enter the ID of the first airport: ");
-                if (!Int32.TryParse(Console.ReadLine(), out int airportOneId) ||
-                    _flightManager.GetAirport(airportOneId) == null)
-                {
-                    Console.WriteLine("Invalid airport ID. Please enter a valid airport ID.");
-                    continue;
-                }
-
-                Console.WriteLine("Enter the ID of the second airport: ");
-                if (!Int32.TryParse(Console.ReadLine(), out int airportTwoId) ||
-                    _flightManager.GetAirport(airportTwoId) == null)
-                {
-                    Console.WriteLine("Invalid airport ID. Please enter a valid airport ID.");
-                    continue;
-                }
-
-
                 Console.WriteLine("Enter departure date (yyyy-MM-dd or yyyy-MM-dd HH:mm): ");
                 string dateInput = Console.ReadLine();
                 if (!DateTime.TryParse(dateInput, out DateTime departureDateTime))
@@ -354,10 +329,10 @@ public class ConsoleUi
                     }
                 }
 
-                Console.WriteLine("Enter duration (hours) with a comma : ");
+                Console.WriteLine("Enter duration like 3.15 : ");
                 if (!double.TryParse(Console.ReadLine(), out double duration))
                 {
-                    Console.WriteLine("Invalid duration. Please enter a valid number with a comma .");
+                    Console.WriteLine("Invalid duration. Please enter a positive number with a dot like (3.14) .");
                     continue;
                 }
 
@@ -367,11 +342,9 @@ public class ConsoleUi
 
                 _flightManager.AddFlight(
                     pilots.Single(p => p.PilotId == pilotId),
-                    departureDateTime,
-                    duration,
                     flightType,
-                    airportOneId,
-                    airportTwoId);
+                    departureDateTime,
+                    duration);
 
                 Console.WriteLine("Flight added successfully.");
                 break;

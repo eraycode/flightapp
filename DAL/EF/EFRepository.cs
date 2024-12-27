@@ -70,7 +70,7 @@ public class EFRepository : IRepository
 
     public IEnumerable<Flight> ReadAllFlightsWithPilot()
     {
-        // de implementatie in comment laad enkel de Pilot en niet de airports niet in die ik graag zou weergeven
+        // de implementatie in comment laad enkel de Pilot en niet de airports in, die ik graag zou weergeven
         // bij het printen van een Flight
         // return _context.Flights.Include(f => f.Pilot)
         //    .ToList();
@@ -98,6 +98,11 @@ public class EFRepository : IRepository
     public IEnumerable<Pilot> ReadAllPilots()
     {
         return _context.Pilots.ToList();
+    }
+    
+    public Pilot ReadPilotById(int pilotId)
+    {
+        return _context.Pilots.Find(pilotId);
     }
 
     public void CreateFlightAirport(FlightAirport flightAirport)

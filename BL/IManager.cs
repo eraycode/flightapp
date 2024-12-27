@@ -9,10 +9,8 @@ public interface IManager
     public IEnumerable<Flight> GetAllFlightsWithPilot();
     public IEnumerable<Flight> GetAllFlights();
     public IEnumerable<Flight> GetFlightsByTypeAndOrDate(FlightType? flightType, DateTime? date);
-
-    public Flight AddFlight(Pilot pilot, DateTime departureDateTime, double duration, FlightType flightType,
-        int airportOneId, int airportTwoId);
-    public Flight AddFlight(FlightType flightType, DateTime departureDateTime, double duration);
+    
+    public Flight AddFlight(Pilot pilot, FlightType flightType, DateTime departureDateTime, double duration);
 
     public Airport GetAirport(int airportId);
     public IEnumerable<Airport> GetAllAirportsWithFlights();
@@ -22,4 +20,5 @@ public interface IManager
     public void RemoveFlightAirport(int flightId, int airportId);
     public IEnumerable<Airport> GetAirportsOfFlight(int flightId);
     public IEnumerable<Pilot> GetAllPilots();
+    public Pilot GetPilotById(int pilotId);
 }

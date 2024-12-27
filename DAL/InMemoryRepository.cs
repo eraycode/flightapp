@@ -27,6 +27,10 @@ public class InMemoryRepository : IRepository
         throw new NotImplementedException();
     }
 
+    public Pilot ReadPilotById(int pilotId)
+    {
+        throw new NotImplementedException();
+    }
     public IEnumerable<Flight> ReadAllFlights()
     {
         return _flights;

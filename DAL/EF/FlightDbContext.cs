@@ -54,12 +54,12 @@ public class FlightDbContext : DbContext
         modelBuilder.Entity<FlightAirport>()
             .Property<int>("fkAirportId");
         
-        // Flight heeft meerdere Airports
+        // Flight heeft maximum 2 Airports
         modelBuilder.Entity<FlightAirport>()
             .HasOne(fa => fa.Flight)
             .WithMany(f => f.FlightAirports)
             .HasForeignKey("fkFlightId")
-            .IsRequired();
+            .IsRequired(false);
         // Airport heeft meerdere Flights
         modelBuilder.Entity<FlightAirport>()
             .HasOne(fa => fa.Airport)
@@ -70,11 +70,11 @@ public class FlightDbContext : DbContext
         modelBuilder.Entity<FlightAirport>()
             .HasKey("fkFlightId", "fkAirportId"); // Composite key
 
-        /* Flight heeft 1 Pilot,  die Pilot heeft meerdere Flights
+        //Flight heeft 1 Pilot,  die Pilot heeft meerdere Flights
         modelBuilder.Entity<Flight>()
             .HasOne(f => f.Pilot)
             .WithMany(p => p.Flights)
-            .IsRequired(false);
-            */
+            .IsRequired();
+        
     }
 }

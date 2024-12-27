@@ -3,6 +3,7 @@ using FlightManagement.BL;
 using FlightManagement.BL.Domain;
 using FlightManagement.UI.MVC.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace FlightManagement.UI.MVC.Controllers;
@@ -32,27 +33,36 @@ public class FlightController : Controller
     [HttpGet]
     public ViewResult Add()
     {
-        return View();
+        var pilots = _flightManager.GetAllPilots();
+        var model = new NewFlightViewModel
+        {
+            Pilots = new SelectList(pilots, "PilotId", "Name")
+        };
+        return View(model);
     }
 
     [HttpPost]
     public IActionResult Add(NewFlightViewModel newFlightViewModel)
     {
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
+            var pilots = _flightManager.GetAllPilots();
+            newFlightViewModel.Pilots = new SelectList(pilots, "PilotId", "Name");
             return View(newFlightViewModel);
         }
 
-        if (!Enum.TryParse<FlightType>(newFlightViewModel.FlightType.ToString(), out FlightType parsedFlightType))
+        var selectedPilot = _flightManager.GetPilotById(newFlightViewModel.PilotId);
+        if (selectedPilot == null)
         {
-            ModelState.AddModelError(nameof(newFlightViewModel.FlightType), "Invalid flight type");
+            ModelState.AddModelError(nameof(newFlightViewModel.PilotId), "Invalid pilot selected");
+            var pilots = _flightManager.GetAllPilots();
+            newFlightViewModel.Pilots = new SelectList(pilots, "PilotId", "Name");
             return View(newFlightViewModel);
         }
-        
-        _flightManager.AddFlight(newFlightViewModel.FlightType, newFlightViewModel.DepartureDateTime,
-            newFlightViewModel.Duration);
-        
-        return RedirectToAction("Index");
-        
+
+        var createdFlight = _flightManager.AddFlight(selectedPilot, newFlightViewModel.FlightType,
+            newFlightViewModel.DepartureDateTime, newFlightViewModel.Duration);
+
+        return RedirectToAction("Details", "Flight", new { id = createdFlight.FlightId });
     }
 }
