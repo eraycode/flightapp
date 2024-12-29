@@ -19,6 +19,9 @@ public class PilotsController : ControllerBase
     public ActionResult<IEnumerable<Pilot>> GetAllPilots()
     {
         var pilots = _manager.GetAllPilots();
+        if (pilots == null || !pilots.Any())
+            return NoContent();
+        
         return Ok(pilots);
     }
 

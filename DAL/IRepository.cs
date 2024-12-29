@@ -14,6 +14,8 @@ public interface IRepository
     Flight CreateFlight(Flight flight);
 
     Airport ReadAirport(int airportId);
+    public IEnumerable<Flight> ReadFlightsOfAirport(int airportId);
+    public IEnumerable<Flight> ReadAvailableFlights(int airportId);
     IEnumerable<Airport> ReadAirportsByCountry(string country);
     Airport CreateAirport(Airport airport);
 

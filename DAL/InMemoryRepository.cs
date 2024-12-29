@@ -31,7 +31,16 @@ public class InMemoryRepository : IRepository
     {
         throw new NotImplementedException();
     }
+
+    public IEnumerable<Flight> ReadAvailableFlights(int airportId)
+    {
+        throw new NotImplementedException();
+    }
     
+    public IEnumerable<Flight> ReadFlightsOfAirport(int airportId)
+    {
+        throw new NotImplementedException();
+    }
     public Pilot CreatePilot(Pilot pilot)
     {
        throw new NotImplementedException();

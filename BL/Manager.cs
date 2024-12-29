@@ -70,7 +70,16 @@ public class Manager : IManager
     {
         return _repo.ReadAirport(airportId);
     }
+    
+    public IEnumerable<Flight> GetAvailableFlightsForAirport(int airportId)
+    {
+        return _repo.ReadAvailableFlights(airportId);
+    }
 
+    public IEnumerable<Flight> GetFlightsOfAirport(int airportId)
+    {
+        return _repo.ReadFlightsOfAirport(airportId);
+    }
     public Pilot GetPilotById(int pilotId)
     {
         return _repo.ReadPilotById(pilotId);

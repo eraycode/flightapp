@@ -5,6 +5,7 @@
     Layout = "_Layout";
 }
 <body>
+<input type="hidden" value="@Model.AirportId" id="airportId"/>
 <div class="container">
     <h2>Airport @Model.Code Details </h2>
     <table class="table">
@@ -22,10 +23,34 @@
         </tr>
     </table>
 </div>
+<div class="container">
+    <h2>Flights</h2>
+    <table class="table">
+        <thead>
+        <th>Flight Type</th>
+        <th>Departs At</th>
+        <th>Duration</th>
+        </thead>
+        <tbody id="flightTableBody">
+        </tbody>
+    </table>
+</div>
+
+<div class="container">
+    <form id="flightForm">
+        <select id="flightSelect">
+        </select>
+        <select id="airportRole">
+            <option value="0">Departure</option>
+            <option value="1">Arrival</option>
+        </select>
+        <button id="addFlight" type="submit">Add Flight</button>
+    </form>
+</div>
 </body>
 
 @section Scripts
 {
-    <script src="js/airports/index.js" type="module">
+    <script src="/js/airports/index.js" type="module">
     </script>
 }

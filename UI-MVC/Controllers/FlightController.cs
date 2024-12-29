@@ -8,7 +8,6 @@ using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace FlightManagement.UI.MVC.Controllers;
 
-// / Flight /<actionmethod>
 public class FlightController : Controller
 {
     private readonly IManager _flightManager;

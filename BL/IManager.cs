@@ -15,6 +15,7 @@ public interface IManager
     public Airport GetAirport(int airportId);
     public IEnumerable<Airport> GetAllAirportsWithFlights();
     public IEnumerable<Airport> GetAirportsByCountry(string country);
+    public IEnumerable<Flight> GetFlightsOfAirport(int airportId);
     public Airport AddAirport(string name, string country, string code);
     public void AddFlightToAirport(int flightid, int airportId, int airportRole);
     public void RemoveFlightAirport(int flightId, int airportId);
@@ -22,4 +23,5 @@ public interface IManager
     public IEnumerable<Pilot> GetAllPilots();
     public Pilot GetPilotById(int pilotId);
     public Pilot AddPilot(string name, int age, decimal? flightHours );
+    public IEnumerable<Flight> GetAvailableFlightsForAirport(int airportId);
 }

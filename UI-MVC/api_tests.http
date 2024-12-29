@@ -1,1 +1,31 @@
-﻿GET https://localhost:7110/api/pilots
+
+GET https://localhost:7110/api/pilots
+Accept: application/json
+
+###
+GET https://localhost:7110/api/airports/3/flights
+Accept: application/json
+// Http-request 
+###
+GET /api/airports/${airportId.value}/add-flight
+###
+POST https://localhost:7110/api/pilots
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Will Smith",
+  "age": 38,
+  "flightHours": 1200
+}
+
+###
+GET https://localhost:7110/api/airports/3/available-flights
+
+###
+POST http://localhost:7110/api/airports/3/add-flight
+Content-Type: application/json
+
+{
+  "flightId": 1
+}

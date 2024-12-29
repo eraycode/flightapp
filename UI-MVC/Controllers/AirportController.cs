@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace FlightManagement.UI.MVC.Controllers;
 
-// / Flight /<actionmethod>
 public class AirportController : Controller
 {
     private readonly IManager _flightManager;

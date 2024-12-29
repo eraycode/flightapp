@@ -14,9 +14,9 @@ public class EFRepository : IRepository
 
     public Flight ReadFlight(int flightId)
     {
-        return _context.Flights.Find(flightId); 
+        return _context.Flights.Find(flightId);
     }
-    
+
     public Flight ReadFlightWithAirports(int flightId)
     {
         return _context.Flights
@@ -87,6 +87,20 @@ public class EFRepository : IRepository
             .ToList();
     }
 
+    public IEnumerable<Flight> ReadFlightsOfAirport(int airportId)
+    {
+        return _context.FlightAirports
+            .Where(fa => fa.Airport.AirportId == airportId)
+            .Select(fa => fa.Flight)
+            .ToList();
+    }
+
+    public IEnumerable<Flight> ReadAvailableFlights(int airportId)
+    {
+        return _context.Flights
+            .Where(f => f.FlightAirports.All(fa => fa.Airport.AirportId != airportId))
+            .ToList();
+    }
     public Airport CreateAirport(Airport airport)
     {
         _context.Airports.Add(airport);
@@ -99,12 +113,12 @@ public class EFRepository : IRepository
     {
         return _context.Pilots.ToList();
     }
-    
+
     public Pilot ReadPilotById(int pilotId)
     {
         return _context.Pilots.Find(pilotId);
     }
-    
+
     public Pilot CreatePilot(Pilot pilot)
     {
         _context.Pilots.Add(pilot);
