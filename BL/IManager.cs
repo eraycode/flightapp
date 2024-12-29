@@ -21,4 +21,5 @@ public interface IManager
     public IEnumerable<Airport> GetAirportsOfFlight(int flightId);
     public IEnumerable<Pilot> GetAllPilots();
     public Pilot GetPilotById(int pilotId);
+    public Pilot AddPilot(string name, int age, decimal? flightHours );
 }

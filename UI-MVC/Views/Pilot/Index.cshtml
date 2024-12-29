@@ -1,0 +1,23 @@
+﻿@{
+    ViewBag.Title = "All Pilots";
+    Layout = "_Layout";
+}
+
+<h2>All Pilots</h2>
+<table class="table">
+    <thead>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Flighthours</th>
+    </thead>
+    <tbody id="pilotTableBody">
+    </tbody>
+</table>
+<button class="btn-primary" id="refreshButton">Refresh Pilots</button>
+
+
+@section Scripts
+{
+    <script src="js/pilots/index.js" type="module">
+    </script>
+}

@@ -8,9 +8,10 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews()
     .AddRazorRuntimeCompilation();
+builder.Services.AddControllers();
 builder.Services.AddDbContext<FlightDbContext>(dbContextOptionsBuilder =>
 {
-    dbContextOptionsBuilder.UseSqlite("Data Source=MVCDatabase.sqlite");
+    dbContextOptionsBuilder.UseSqlite("Data Source=../../../../FlightManagementDb_EFCodeFirst.db");
 });
 builder.Services.AddScoped<IRepository, EFRepository>();
 builder.Services.AddScoped<IManager, Manager>();

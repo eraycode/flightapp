@@ -7,14 +7,25 @@
 <body>
 <div class="container">
     <h2>Airport @Model.Code Details </h2>
-    <p>
-        <strong>Code</strong> @Model.Code
-    </p>
-    <p>
-        <strong>Name</strong> @Model.Name
-    </p>
-    <p>
-        <strong>Country</strong> @Model.Country
-    </p>
+    <table class="table">
+        <tr>
+            <th>Code</th>
+            <td>@Model.Code</td>
+        </tr>
+        <tr>
+            <th>Name</th>
+            <td>@Model.Name</td>
+        </tr>
+        <tr>
+            <th>Country</th>
+            <td>@Model.Country</td>
+        </tr>
+    </table>
 </div>
 </body>
+
+@section Scripts
+{
+    <script src="js/airports/index.js" type="module">
+    </script>
+}

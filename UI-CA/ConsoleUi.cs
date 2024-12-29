@@ -231,7 +231,7 @@ public class ConsoleUi
         }
     }
 
-    public void ShowFlightsByTypeAndOrDate()
+    private void ShowFlightsByTypeAndOrDate()
     {
         Console.WriteLine("Enter type (Domestic, International, Private) or leave blank: ");
         string typeInput = Console.ReadLine();
@@ -293,7 +293,7 @@ public class ConsoleUi
         }
     }
 
-    public void AddFlight()
+    private void AddFlight()
     {
         List<Pilot> pilots = _flightManager.GetAllPilots().ToList();
         while (true)
@@ -360,7 +360,7 @@ public class ConsoleUi
         }
     }
 
-    public void AddAirport()
+    private void AddAirport()
     {
         while (true)
         {

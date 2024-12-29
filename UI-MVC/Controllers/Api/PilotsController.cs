@@ -1,0 +1,31 @@
+﻿using FlightManagement.BL;
+using FlightManagement.BL.Domain;
+using Microsoft.AspNetCore.Mvc;
+
+namespace FlightManagement.UI.MVC.Controllers.Api;
+
+[ApiController]
+[Route("/api/pilots")]
+public class PilotsController : ControllerBase
+{
+    private readonly IManager _manager;
+
+    public PilotsController(IManager manager)
+    {
+        _manager = manager;
+    }
+
+    [HttpGet]
+    public ActionResult<IEnumerable<Pilot>> GetAllPilots()
+    {
+        var pilots = _manager.GetAllPilots();
+        return Ok(pilots);
+    }
+
+    [HttpPost]
+    public IActionResult AddPilot(Pilot pilot)
+    {
+        _manager.AddPilot(pilot.Name, pilot.Age, pilot.FlightHours);
+        return Ok();
+    }
+}

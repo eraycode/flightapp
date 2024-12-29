@@ -104,6 +104,13 @@ public class EFRepository : IRepository
     {
         return _context.Pilots.Find(pilotId);
     }
+    
+    public Pilot CreatePilot(Pilot pilot)
+    {
+        _context.Pilots.Add(pilot);
+        _context.SaveChanges();
+        return pilot;
+    }
 
     public void CreateFlightAirport(FlightAirport flightAirport)
     {

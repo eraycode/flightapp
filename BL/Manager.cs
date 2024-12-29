@@ -51,7 +51,6 @@ public class Manager : IManager
         flight.FlightAirports.Add(new FlightAirport
             { Flight = flight, Airport = this.GetAirport(airportTwoId), Role = AirportRole.Arrival });
         Validate(flight);
-        Console.WriteLine("adding flight");
         _repo.CreateFlight(flight);
         return flight;
     }
@@ -75,6 +74,14 @@ public class Manager : IManager
     public Pilot GetPilotById(int pilotId)
     {
         return _repo.ReadPilotById(pilotId);
+    }
+
+    public Pilot AddPilot(string name, int age, decimal? flightHours)
+    {
+        Pilot pilot = new Pilot { Name = name, Age = age, FlightHours = flightHours, Flights = new List<Flight>()};
+        Validate(pilot);
+        _repo.CreatePilot(pilot);
+        return pilot;
     }
     public IEnumerable<Airport> GetAllAirportsWithFlights()
     {
