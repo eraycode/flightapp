@@ -28,7 +28,7 @@ public class AirportsController : ControllerBase
         }
         catch (Exception e)
         {
-            return BadRequest("Failed to add flight to airport in Controller");
+            return BadRequest($"Failed to add flight to airport in Controller: {e.Message}");
         }
     }
 
