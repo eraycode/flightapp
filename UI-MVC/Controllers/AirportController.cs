@@ -11,6 +11,7 @@ public class AirportController : Controller
     {
         _flightManager = flightManager;
     }
+
     public ViewResult Details(int id)
     {
         var airport = _flightManager.GetAirport(id);

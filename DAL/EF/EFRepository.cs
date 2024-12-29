@@ -72,8 +72,6 @@ public class EFRepository : IRepository
     {
         // de implementatie in comment laad enkel de Pilot en niet de airports in, die ik graag zou weergeven
         // bij het printen van een Flight
-        // return _context.Flights.Include(f => f.Pilot)
-        //    .ToList();
         return _context.Flights.Include(f => f.FlightAirports)
             .ThenInclude(fa => fa.Airport)
             .Include(p => p.Pilot)
@@ -101,6 +99,7 @@ public class EFRepository : IRepository
             .Where(f => f.FlightAirports.All(fa => fa.Airport.AirportId != airportId))
             .ToList();
     }
+
     public Airport CreateAirport(Airport airport)
     {
         _context.Airports.Add(airport);

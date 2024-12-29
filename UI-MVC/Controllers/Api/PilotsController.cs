@@ -21,14 +21,21 @@ public class PilotsController : ControllerBase
         var pilots = _manager.GetAllPilots();
         if (pilots == null || !pilots.Any())
             return NoContent();
-        
+
         return Ok(pilots);
     }
 
     [HttpPost]
     public IActionResult AddPilot(Pilot pilot)
     {
-        _manager.AddPilot(pilot.Name, pilot.Age, pilot.FlightHours);
-        return Ok();
+        try
+        {
+            _manager.AddPilot(pilot.Name, pilot.Age, pilot.FlightHours);
+            return StatusCode(StatusCodes.Status201Created);
+        }
+        catch (Exception)
+        {
+            return StatusCode(StatusCodes.Status500InternalServerError, "Failed to add pilot");
+        }
     }
 }

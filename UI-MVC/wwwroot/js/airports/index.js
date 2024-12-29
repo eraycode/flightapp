@@ -5,8 +5,6 @@ window.addEventListener('DOMContentLoaded', (event) => {
     init();
 });
 
-addBtn.addEventListener('click', addFlightToAirport);
-
 document.getElementById('flightForm').addEventListener('submit', addFlightToAirport);
 
 function init() {
@@ -36,7 +34,7 @@ async function getFlights() {
 async function addFlightToAirport() {
     const flightId = document.getElementById("flightSelect");
     const role = document.getElementById("airportRole");
-    
+
     const response = await fetch(
         `/api/airports/${airportId.value}/add-flight`,
         {

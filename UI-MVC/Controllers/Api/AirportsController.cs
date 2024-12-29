@@ -20,28 +20,18 @@ public class AirportsController : ControllerBase
     [HttpPost("{airportId}/add-flight")]
     public ActionResult<FlightAirportDto> AddFlightToAirport(int airportId, FlightAirportDto flightAirportDto)
     {
-        Console.WriteLine("-------------------------");
-        Console.WriteLine("-------------------------");
-        Console.WriteLine("-------------------------");
-        Console.WriteLine("-------------------------");
-        Console.WriteLine("-------------------------");
-         Console.WriteLine("AddFlightToAirport failed");
-         Console.WriteLine("-------------------------");
-         Console.WriteLine("-------------------------");
-         Console.WriteLine("-------------------------");
-         Console.WriteLine("-------------------------");
         try
         {
             _manager.AddFlightToAirport(flightAirportDto.FlightId, airportId, flightAirportDto.Role);
-            
+
             return Ok();
-        } 
+        }
         catch (Exception e)
         {
             return BadRequest("Failed to add flight to airport in Controller");
         }
     }
-    
+
     [HttpGet("{airportId}/available-flights")]
     public ActionResult<FlightDto> GetAvailableFlightsForAirport(int airportId)
     {

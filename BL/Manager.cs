@@ -70,7 +70,7 @@ public class Manager : IManager
     {
         return _repo.ReadAirport(airportId);
     }
-    
+
     public IEnumerable<Flight> GetAvailableFlightsForAirport(int airportId)
     {
         return _repo.ReadAvailableFlights(airportId);
@@ -80,6 +80,7 @@ public class Manager : IManager
     {
         return _repo.ReadFlightsOfAirport(airportId);
     }
+
     public Pilot GetPilotById(int pilotId)
     {
         return _repo.ReadPilotById(pilotId);
@@ -87,11 +88,12 @@ public class Manager : IManager
 
     public Pilot AddPilot(string name, int age, decimal? flightHours)
     {
-        Pilot pilot = new Pilot { Name = name, Age = age, FlightHours = flightHours, Flights = new List<Flight>()};
+        Pilot pilot = new Pilot { Name = name, Age = age, FlightHours = flightHours, Flights = new List<Flight>() };
         Validate(pilot);
         _repo.CreatePilot(pilot);
         return pilot;
     }
+
     public IEnumerable<Airport> GetAllAirportsWithFlights()
     {
         return _repo.ReadAllAirportsWithFlights();
@@ -118,6 +120,7 @@ public class Manager : IManager
 
     public void AddFlightToAirport(int flightid, int airportId, int airportRole)
     {
+        Console.WriteLine("Adding flight to airport");
         FlightAirport flightAirport = new FlightAirport
         {
             Flight = this.GetFlight(flightid),

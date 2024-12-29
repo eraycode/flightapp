@@ -8,7 +8,7 @@ public class NewFlightViewModel : IValidatableObject
 {
     [Required] public FlightType FlightType { get; set; }
     [Required] public DateTime DepartureDateTime { get; set; } = DateTime.Now;
-    [Required][Range(0, double.MaxValue)] public double Duration { get; set; }
+    [Required] [Range(0, double.MaxValue)] public double Duration { get; set; }
     [Required] public int PilotId { get; set; }
 
     public SelectList Pilots { get; set; }

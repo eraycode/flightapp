@@ -1,3 +1,4 @@
+using AspNetCoreLiveMonitoring.Extensions;
 using FlightManagement.BL;
 using FlightManagement.DAL;
 using FlightManagement.DAL.EF;
@@ -16,6 +17,7 @@ builder.Services.AddDbContext<FlightDbContext>(dbContextOptionsBuilder =>
 builder.Services.AddScoped<IRepository, EFRepository>();
 builder.Services.AddScoped<IManager, Manager>();
 builder.Services.AddControllersWithViews();
+builder.Services.AddLiveMonitoring();
 
 
 var app = builder.Build();
@@ -40,6 +42,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+app.UseAndMapLiveMonitoring();
 
 app.UseAuthorization();
 

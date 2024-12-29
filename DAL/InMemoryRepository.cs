@@ -22,6 +22,7 @@ public class InMemoryRepository : IRepository
     {
         throw new NotImplementedException();
     }
+
     public IEnumerable<Flight> ReadAllFlightsWithPilot()
     {
         throw new NotImplementedException();
@@ -36,19 +37,22 @@ public class InMemoryRepository : IRepository
     {
         throw new NotImplementedException();
     }
-    
+
     public IEnumerable<Flight> ReadFlightsOfAirport(int airportId)
     {
         throw new NotImplementedException();
     }
+
     public Pilot CreatePilot(Pilot pilot)
     {
-       throw new NotImplementedException();
+        throw new NotImplementedException();
     }
+
     public IEnumerable<Flight> ReadAllFlights()
     {
         return _flights;
     }
+
     public IEnumerable<Flight> ReadFlightsByTypeAndOrDate(FlightType? flightType, DateTime? dateTime)
     {
         if (flightType == null && dateTime == null)

@@ -1,6 +1,4 @@
-﻿using FlightManagement.BL.Domain;
-
-namespace FlightManagement.UI.MVC.Models.Dto;
+﻿namespace FlightManagement.UI.MVC.Models.Dto;
 
 public class FlightDto
 {
