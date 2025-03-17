@@ -1,16 +1,16 @@
 ﻿using System.Diagnostics;
 using FlightManagement.BL.Domain;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace FlightManagement.DAL.EF;
 
-public class FlightDbContext : DbContext
+public class FlightDbContext : IdentityDbContext
 {
     public DbSet<Flight> Flights { get; set; }
     public DbSet<Airport> Airports { get; set; }
     public DbSet<Pilot> Pilots { get; set; }
-
     public DbSet<FlightAirport> FlightAirports { get; set; }
 
     public FlightDbContext(DbContextOptions options) : base(options)
@@ -49,6 +49,7 @@ public class FlightDbContext : DbContext
             .Property(p => p.FlightHours)
             .HasColumnType("REAL");
 
+        // Flight *-op-* Airport (met tussen entiteit FlightAirport)
         modelBuilder.Entity<FlightAirport>()
             .Property<int>("fkFlightId");
         modelBuilder.Entity<FlightAirport>()

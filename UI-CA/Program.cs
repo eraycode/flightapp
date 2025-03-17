@@ -22,7 +22,8 @@ public class Program
 
         // parameter True word meegegeven om elke keer te beginnen met dezelfde dummy data.
         // U kunt dit weghalen voor de flights en airports die worden aangemaakt te behouden.
-        if (context.CreateDatabase(true)) DataSeeder.Seed(context);
+        DataSeeder dataSeeder = new DataSeeder(context);
+        if (context.CreateDatabase(true)) dataSeeder.Seed();
 
         ui.Run();
     }

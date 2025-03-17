@@ -20,6 +20,7 @@ public class EFRepository : IRepository
     public Flight ReadFlightWithAirports(int flightId)
     {
         return _context.Flights
+            .Include(f => f.User)
             .Include(f => f.FlightAirports)
             .ThenInclude(fa => fa.Airport)
             .FirstOrDefault(f => f.FlightId == flightId);
@@ -70,11 +71,10 @@ public class EFRepository : IRepository
 
     public IEnumerable<Flight> ReadAllFlightsWithPilot()
     {
-        // de implementatie in comment laad enkel de Pilot en niet de airports in, die ik graag zou weergeven
-        // bij het printen van een Flight
         return _context.Flights.Include(f => f.FlightAirports)
             .ThenInclude(fa => fa.Airport)
             .Include(p => p.Pilot)
+            .Include(f => f.User)
             .ToList();
     }
 

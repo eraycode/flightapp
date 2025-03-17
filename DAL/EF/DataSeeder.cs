@@ -2,9 +2,14 @@
 
 namespace FlightManagement.DAL.EF;
 
-public static class DataSeeder
+public class DataSeeder
 {
-    public static void Seed(FlightDbContext context)
+    private readonly FlightDbContext _context;
+    public DataSeeder(FlightDbContext context)
+    {
+        _context = context;
+    }
+    public void Seed()
     {
         Pilot eray = new Pilot
             { Name = "Eray Zati", Age = 19, FlightHours = 100, Flights = new List<Flight>() };
@@ -115,13 +120,22 @@ public static class DataSeeder
         flight5.FlightAirports.Add(flight5Departure);
         flight5.FlightAirports.Add(flight5Arrival);
 
-        context.Airports.AddRange(bru, iga, dxb, anr);
-        context.Flights.AddRange(flight1, flight2, flight3, flight4, flight5);
-        context.Pilots.AddRange(eray, bradpitt, arda, walid, john);
-        context.FlightAirports.AddRange(flight1Departure, flight1Arrival, flight2Departure, flight2Arrival,
+        // Accounts
+        var accountEray = _context.Users.SingleOrDefault(u => u.UserName == "eray@kdg.be");
+        flight1.User = accountEray;
+        flight2.User = accountEray;
+        flight3.User = accountEray;
+        flight4.User = accountEray;
+        flight5.User = accountEray;
+        
+        
+        _context.Airports.AddRange(bru, iga, dxb, anr);
+        _context.Flights.AddRange(flight1, flight2, flight3, flight4, flight5);
+        _context.Pilots.AddRange(eray, bradpitt, arda, walid, john);
+        _context.FlightAirports.AddRange(flight1Departure, flight1Arrival, flight2Departure, flight2Arrival,
             flight3Departure, flight3Arrival, flight4Departure, flight4Arrival, flight5Departure, flight5Arrival);
 
-        context.SaveChanges();
-        context.ChangeTracker.Clear();
+        _context.SaveChanges();
+        _context.ChangeTracker.Clear();
     }
 }

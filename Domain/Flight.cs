@@ -1,8 +1,8 @@
-using System.ComponentModel.DataAnnotations.Schema;
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Identity;
 
 namespace FlightManagement.BL.Domain;
 
-using System.ComponentModel.DataAnnotations;
 
 public class Flight : IValidatableObject
 {
@@ -17,6 +17,8 @@ public class Flight : IValidatableObject
     [Range(0, double.MaxValue)] public double Duration { get; set; }
 
     [Required] public FlightType Type { get; set; }
+
+    public IdentityUser User { get; set; }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {

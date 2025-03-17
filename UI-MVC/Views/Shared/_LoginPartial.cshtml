@@ -1,0 +1,21 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<ul class="navbar-nav">
+    @if (!SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item">
+            <a class="nav-link" href="/Identity/Account/Register">Register</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/Identity/Account/Login">Login</a>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link" href="/Identity/Account/Logout">@UserManager.GetUserName(User) | Logout</a>
+        </li>
+    }
+</ul>

@@ -2,12 +2,14 @@
 using FlightManagement.BL;
 using FlightManagement.BL.Domain;
 using FlightManagement.UI.MVC.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace FlightManagement.UI.MVC.Controllers;
 
+[Authorize]
 public class FlightController : Controller
 {
     private readonly IManager _flightManager;
@@ -17,6 +19,7 @@ public class FlightController : Controller
         _flightManager = flightManager;
     }
 
+    //[AllowAnonymous]
     public ViewResult Index()
     {
         var flights = _flightManager.GetAllFlights();
@@ -29,6 +32,7 @@ public class FlightController : Controller
         return View(flight);
     }
 
+    //[Authorize]
     [HttpGet]
     public ViewResult Add()
     {
@@ -39,7 +43,8 @@ public class FlightController : Controller
         };
         return View(model);
     }
-
+    
+    //[Authorize]
     [HttpPost]
     public IActionResult Add(NewFlightViewModel newFlightViewModel)
     {

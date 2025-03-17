@@ -1,6 +1,7 @@
 ﻿using FlightManagement.BL;
 using FlightManagement.BL.Domain;
 using FlightManagement.UI.MVC.Models.Dto;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
@@ -17,6 +18,7 @@ public class AirportsController : ControllerBase
         _manager = manager;
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost("{airportId}/add-flight")]
     public ActionResult<FlightAirportDto> AddFlightToAirport(int airportId, FlightAirportDto flightAirportDto)
     {
