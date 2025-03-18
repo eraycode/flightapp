@@ -1,5 +1,6 @@
 ﻿using FlightManagement.BL;
 using FlightManagement.BL.Domain;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FlightManagement.UI.MVC.Controllers.Api;
@@ -25,6 +26,7 @@ public class PilotsController : ControllerBase
         return Ok(pilots);
     }
 
+    [Authorize]
     [HttpPost]
     public IActionResult AddPilot(Pilot pilot)
     {

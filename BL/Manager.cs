@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using FlightManagement.DAL;
 using FlightManagement.BL.Domain;
+using FlightManagement.DAL;
+using Microsoft.AspNetCore.Identity;
 
 namespace FlightManagement.BL;
 
@@ -38,26 +39,9 @@ public class Manager : IManager
         return _repo.ReadFlightsByTypeAndOrDate(flightType, date);
     }
 
-    public Flight AddFlight(Pilot pilot, DateTime departureDateTime, double duration, FlightType flightType,
-        int airportOneId, int airportTwoId)
-    {
-        Flight flight = new Flight
-        {
-            Pilot = pilot, DepartureDateTime = departureDateTime, Duration = duration, Type = flightType,
-            FlightAirports = new List<FlightAirport>()
-        };
-        flight.FlightAirports.Add(new FlightAirport
-            { Flight = flight, Airport = this.GetAirport(airportOneId), Role = AirportRole.Departure });
-        flight.FlightAirports.Add(new FlightAirport
-            { Flight = flight, Airport = this.GetAirport(airportTwoId), Role = AirportRole.Arrival });
-        Validate(flight);
-        _repo.CreateFlight(flight);
-        return flight;
-    }
-
     public Flight AddFlight(Pilot pilot, FlightType flightType, DateTime departureDateTime, double duration)
     {
-        Flight flight = new Flight
+        var flight = new Flight
         {
             Pilot = pilot, DepartureDateTime = departureDateTime, Duration = duration, Type = flightType
         };
@@ -88,7 +72,7 @@ public class Manager : IManager
 
     public Pilot AddPilot(string name, int age, decimal? flightHours)
     {
-        Pilot pilot = new Pilot { Name = name, Age = age, FlightHours = flightHours, Flights = new List<Flight>() };
+        var pilot = new Pilot { Name = name, Age = age, FlightHours = flightHours, Flights = new List<Flight>() };
         Validate(pilot);
         _repo.CreatePilot(pilot);
         return pilot;
@@ -106,7 +90,7 @@ public class Manager : IManager
 
     public Airport AddAirport(string name, string country, string code)
     {
-        Airport airport = new Airport
+        var airport = new Airport
             { Name = name, AirportId = 0, Country = country, Code = code, FlightAirports = new List<FlightAirport>() };
         Validate(airport);
         _repo.CreateAirport(airport);
@@ -121,10 +105,10 @@ public class Manager : IManager
     public void AddFlightToAirport(int flightid, int airportId, int airportRole)
     {
         Console.WriteLine("Adding flight to airport");
-        FlightAirport flightAirport = new FlightAirport
+        var flightAirport = new FlightAirport
         {
-            Flight = this.GetFlight(flightid),
-            Airport = this.GetAirport(airportId),
+            Flight = GetFlight(flightid),
+            Airport = GetAirport(airportId),
             Role = airportRole == 1 ? AirportRole.Departure : AirportRole.Arrival
         };
         _repo.CreateFlightAirport(flightAirport);
@@ -140,14 +124,41 @@ public class Manager : IManager
         return _repo.ReadAirportsOfFlight(flightId);
     }
 
+    public IdentityUser GetUser(string userName)
+    {
+        return _repo.ReadUser(userName);
+    }
+
+    public void UpdateFlight(Flight flight)
+    {
+        _repo.UpdateFlight(flight);
+    }
+
+    public Flight AddFlight(Pilot pilot, DateTime departureDateTime, double duration, FlightType flightType,
+        int airportOneId, int airportTwoId)
+    {
+        var flight = new Flight
+        {
+            Pilot = pilot, DepartureDateTime = departureDateTime, Duration = duration, Type = flightType,
+            FlightAirports = new List<FlightAirport>()
+        };
+        flight.FlightAirports.Add(new FlightAirport
+            { Flight = flight, Airport = GetAirport(airportOneId), Role = AirportRole.Departure });
+        flight.FlightAirports.Add(new FlightAirport
+            { Flight = flight, Airport = GetAirport(airportTwoId), Role = AirportRole.Arrival });
+        Validate(flight);
+        _repo.CreateFlight(flight);
+        return flight;
+    }
+
     private void Validate(object model)
     {
         ICollection<ValidationResult> errors = new List<ValidationResult>();
-        bool isValid = Validator.TryValidateObject(model, new ValidationContext(model), errors, true);
+        var isValid = Validator.TryValidateObject(model, new ValidationContext(model), errors, true);
 
         if (!isValid)
         {
-            string errorMessages = string.Join("|", errors.Select(e => e.ErrorMessage));
+            var errorMessages = string.Join("|", errors.Select(e => e.ErrorMessage));
             throw new ValidationException(errorMessages);
         }
     }

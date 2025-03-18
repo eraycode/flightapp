@@ -1,5 +1,3 @@
-using System.ComponentModel.DataAnnotations.Schema;
-
 namespace FlightManagement.BL.Domain;
 
 public class Pilot

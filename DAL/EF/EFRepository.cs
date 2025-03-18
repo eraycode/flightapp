@@ -1,4 +1,5 @@
 ﻿using FlightManagement.BL.Domain;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace FlightManagement.DAL.EF;
@@ -33,17 +34,11 @@ public class EFRepository : IRepository
 
     public IEnumerable<Flight> ReadFlightsByTypeAndOrDate(FlightType? flightType = null, DateTime? date = null)
     {
-        IQueryable<Flight> query = _context.Flights.AsQueryable();
+        var query = _context.Flights.AsQueryable();
 
-        if (flightType.HasValue)
-        {
-            query = query.Where(f => f.Type == flightType.Value);
-        }
+        if (flightType.HasValue) query = query.Where(f => f.Type == flightType.Value);
 
-        if (date.HasValue)
-        {
-            query = query.Where(f => f.DepartureDateTime.Date == date.Value.Date);
-        }
+        if (date.HasValue) query = query.Where(f => f.DepartureDateTime.Date == date.Value.Date);
 
         return query.ToList();
     }
@@ -69,12 +64,12 @@ public class EFRepository : IRepository
             .ToList();
     }
 
+
     public IEnumerable<Flight> ReadAllFlightsWithPilot()
     {
         return _context.Flights.Include(f => f.FlightAirports)
             .ThenInclude(fa => fa.Airport)
             .Include(p => p.Pilot)
-            .Include(f => f.User)
             .ToList();
     }
 
@@ -143,5 +138,16 @@ public class EFRepository : IRepository
         return _context.Airports
             .Where(a => a.FlightAirports.Any(fa => fa.Flight.FlightId == flightId))
             .ToList();
+    }
+
+    public IdentityUser ReadUser(string userName)
+    {
+        return _context.Users.FirstOrDefault(u => u.UserName == userName);
+    }
+
+    public void UpdateFlight(Flight flight)
+    {
+        _context.Flights.Update(flight);
+        _context.SaveChanges();
     }
 }

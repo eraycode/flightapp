@@ -1,12 +1,11 @@
 ﻿using FlightManagement.BL;
-using FlightManagement.BL.Domain;
 using FlightManagement.UI.MVC.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FlightManagement.UI.MVC.Controllers.Api;
 
+[Authorize]
 [ApiController]
 [Route("/api/airports/")]
 public class AirportsController : ControllerBase
@@ -18,7 +17,6 @@ public class AirportsController : ControllerBase
         _manager = manager;
     }
 
-    [Authorize(Roles = "Admin")]
     [HttpPost("{airportId}/add-flight")]
     public ActionResult<FlightAirportDto> AddFlightToAirport(int airportId, FlightAirportDto flightAirportDto)
     {
@@ -38,12 +36,9 @@ public class AirportsController : ControllerBase
     public ActionResult<FlightDto> GetAvailableFlightsForAirport(int airportId)
     {
         var flights = _manager.GetAvailableFlightsForAirport(airportId);
-        if (flights == null || !flights.Any())
-        {
-            return NoContent();
-        }
+        if (flights == null || !flights.Any()) return NoContent();
 
-        return Ok(flights.Select(f => new FlightDto()
+        return Ok(flights.Select(f => new FlightDto
         {
             Id = f.FlightId,
             DepartureDateTime = f.DepartureDateTime,
@@ -52,16 +47,14 @@ public class AirportsController : ControllerBase
         }));
     }
 
+    [AllowAnonymous]
     [HttpGet("{airportId}/flights")]
     public IActionResult GetFlightsForAirport(int airportId)
     {
         var flights = _manager.GetFlightsOfAirport(airportId);
-        if (flights == null || !flights.Any())
-        {
-            return NoContent();
-        }
+        if (flights == null || !flights.Any()) return NoContent();
 
-        return Ok(flights.Select(f => new FlightDto()
+        return Ok(flights.Select(f => new FlightDto
         {
             DepartureDateTime = f.DepartureDateTime,
             Duration = f.Duration,

@@ -1,12 +1,13 @@
 ﻿using FlightManagement.BL.Domain;
+using Microsoft.AspNetCore.Identity;
 
 namespace FlightManagement.DAL;
 
 public class InMemoryRepository : IRepository
 {
-    private static List<Airport> _airports = new List<Airport>();
-    private static List<Flight> _flights = new List<Flight>();
-    private static List<Pilot> _pilots = new List<Pilot>();
+    private static readonly List<Airport> _airports = new();
+    private static readonly List<Flight> _flights = new();
+    private static readonly List<Pilot> _pilots = new();
 
     public IEnumerable<Pilot> ReadAllPilots()
     {
@@ -75,6 +76,11 @@ public class InMemoryRepository : IRepository
         return flight;
     }
 
+    public void UpdateFlight(Flight flight)
+    {
+        throw new NotImplementedException();
+    }
+
     public Airport ReadAirport(int airportId)
     {
         return _airports.SingleOrDefault(a => a.AirportId == airportId);
@@ -115,50 +121,55 @@ public class InMemoryRepository : IRepository
         throw new NotImplementedException();
     }
 
+    public IdentityUser ReadUser(string userName)
+    {
+        throw new NotImplementedException();
+    }
+
     public static void Seed()
     {
         // Test data + id's geinitialiseerd
-        Pilot pilot1 = new Pilot { PilotId = 1, Name = "Eray Zati", Age = 19, FlightHours = 100 };
-        Pilot pilot2 = new Pilot { PilotId = 2, Name = "Brad Pitt", Age = 28, FlightHours = 800 };
-        Pilot pilot3 = new Pilot { PilotId = 3, Name = "Arda Güler", Age = 19, FlightHours = 400 };
+        var pilot1 = new Pilot { PilotId = 1, Name = "Eray Zati", Age = 19, FlightHours = 100 };
+        var pilot2 = new Pilot { PilotId = 2, Name = "Brad Pitt", Age = 28, FlightHours = 800 };
+        var pilot3 = new Pilot { PilotId = 3, Name = "Arda Güler", Age = 19, FlightHours = 400 };
 
-        Airport bru = new Airport
+        var bru = new Airport
         {
             Name = "Brussels Airport", AirportId = 1, Country = "Belgium", Code = "BRU",
             FlightAirports = new List<FlightAirport>()
         };
-        Airport iga = new Airport
+        var iga = new Airport
         {
             Name = "Istanbul Airport", AirportId = 2, Country = "Turkey", Code = "IGA",
             FlightAirports = new List<FlightAirport>()
         };
-        Airport dxb = new Airport
+        var dxb = new Airport
         {
             Name = "Dubai Airport", AirportId = 3, Country = "United Arab Emirates", Code = "DXB",
             FlightAirports = new List<FlightAirport>()
         };
-        Airport anr = new Airport
+        var anr = new Airport
         {
             Name = "Antwerpen Airport", AirportId = 4, Country = "Belgium", Code = "ANR",
             FlightAirports = new List<FlightAirport>()
         };
 
-        Flight flight1 = new Flight
+        var flight1 = new Flight
         {
             FlightId = 1, Pilot = pilot3, DepartureDateTime = new DateTime(2024, 9, 26, 0, 0, 0), Duration = 1.5,
             Type = FlightType.Domestic, FlightAirports = new List<FlightAirport>()
         };
-        Flight flight2 = new Flight
+        var flight2 = new Flight
         {
             FlightId = 2, Pilot = pilot2, DepartureDateTime = new DateTime(2024, 9, 27, 0, 0, 0), Duration = 2.5,
             Type = FlightType.International, FlightAirports = new List<FlightAirport>()
         };
-        Flight flight3 = new Flight
+        var flight3 = new Flight
         {
             FlightId = 3, Pilot = pilot1, DepartureDateTime = new DateTime(2024, 9, 28, 00, 0, 0), Duration = 3.5,
             Type = FlightType.Private, FlightAirports = new List<FlightAirport>()
         };
-        Flight flight4 = new Flight
+        var flight4 = new Flight
         {
             FlightId = 4, Pilot = pilot2, DepartureDateTime = new DateTime(2024, 9, 28, 0, 0, 0), Duration = 3.5,
             Type = FlightType.International, FlightAirports = new List<FlightAirport>()

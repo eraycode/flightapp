@@ -1,4 +1,5 @@
 ﻿using FlightManagement.BL.Domain;
+using Microsoft.AspNetCore.Identity;
 
 namespace FlightManagement.DAL;
 
@@ -25,4 +26,6 @@ public interface IRepository
     IEnumerable<Airport> ReadAirportsOfFlight(int flightId);
     Pilot ReadPilotById(int pilotId);
     Pilot CreatePilot(Pilot pilot);
+    public IdentityUser ReadUser(string userName);
+    public void UpdateFlight(Flight flight);
 }

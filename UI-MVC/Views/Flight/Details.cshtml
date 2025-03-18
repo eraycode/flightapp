@@ -1,18 +1,49 @@
-﻿@model Flight
+﻿@using System.Globalization
+@model Flight
 
 @{
     Layout = "_Layout";
 }
 <body>
 <div class="container">
-    <h2>Flight @Model.FlightId Details </h2>
-    <p>
-        <strong>Type</strong> @Model.Type
-    </p>
-    <p>
-        <strong>Time</strong> @Model.DepartureDateTime.ToString("dd/MM/yyyy HH:mm")
-    </p>
-    <p><strong>Duration</strong> @Model.Duration h</p>
+    <input type="hidden" value="@Model.FlightId" id="flightId"/>
+    <h2>Flight @Model.FlightId Details</h2>
+    <table class="table">
+        <tr>
+            <td>
+                <strong>Type</strong>
+            </td>
+            <td>@Model.Type</td>
+        </tr>
+        <tr>
+            <td>
+                <strong>Time</strong>
+            </td>
+            <td>@Model.DepartureDateTime.ToString("dd/MM/yyyy HH:mm")</td>
+        </tr>
+        <tr>
+            <td>
+                <strong>Duration</strong>
+            </td>
+            <td>
+                <input class="form-control" id="durationField" type="number" step="0.01" value="@Model.Duration.ToString("F2", CultureInfo.InvariantCulture)"/>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <strong>Made By</strong>
+            </td>
+            <td>@Model.User</td>
+        </tr>
+    </table>
+
+    @if (User.Identity?.IsAuthenticated == true && User.Identity.Name == Model.User.UserName)
+    {
+        <div class="form-group">
+            <button id="updateDuration" class="btn btn-primary" type="button">Update Duration</button>
+        </div>
+    }
+
 </div>
 
 <h2>Airports</h2>
@@ -42,3 +73,9 @@
     </tbody>
 </table>
 </body>
+
+@section Scripts
+{
+    <script src="~/js/flights/index.js" type="module">
+    </script>
+}

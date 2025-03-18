@@ -15,12 +15,10 @@ public class NewFlightViewModel : IValidatableObject
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
-        List<ValidationResult> errors = new List<ValidationResult>();
+        var errors = new List<ValidationResult>();
         if (DepartureDateTime < DateTime.Now)
-        {
             errors.Add(new ValidationResult("Departure date must be in the future",
-                new string[] { nameof(DepartureDateTime) }));
-        }
+                new[] { nameof(DepartureDateTime) }));
 
         return errors;
     }

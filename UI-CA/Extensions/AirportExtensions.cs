@@ -20,10 +20,8 @@ public static class AirportExtensions
         {
             sb.AppendLine("Flights: ");
             foreach (var flightAirport in airport.FlightAirports)
-            {
                 sb.AppendLine(
                     $"ID: {flightAirport.Flight.FlightId} | Pilot: {flightAirport.Flight.Pilot.Name} | {flightAirport.Flight.Type} | Departs at {flightAirport.Flight.DepartureDateTime}");
-            }
         }
 
         return sb.ToString();

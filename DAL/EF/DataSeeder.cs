@@ -5,65 +5,67 @@ namespace FlightManagement.DAL.EF;
 public class DataSeeder
 {
     private readonly FlightDbContext _context;
+
     public DataSeeder(FlightDbContext context)
     {
         _context = context;
     }
+
     public void Seed()
     {
-        Pilot eray = new Pilot
+        var eray = new Pilot
             { Name = "Eray Zati", Age = 19, FlightHours = 100, Flights = new List<Flight>() };
-        Pilot bradpitt = new Pilot
+        var bradpitt = new Pilot
             { Name = "Brad Pitt", Age = 28, FlightHours = 800, Flights = new List<Flight>() };
-        Pilot arda = new Pilot
-            {Name = "Arda Güler", Age = 19, FlightHours = 400, Flights = new List<Flight>() };
-        Pilot walid = new Pilot
+        var arda = new Pilot
+            { Name = "Arda Güler", Age = 19, FlightHours = 400, Flights = new List<Flight>() };
+        var walid = new Pilot
             { Name = "Walid ElYahyaoui", Age = 20, FlightHours = 200, Flights = new List<Flight>() };
-        Pilot john = new Pilot
+        var john = new Pilot
             { Name = "John Cena", Age = 21, FlightHours = 300, Flights = new List<Flight>() };
 
-        Airport bru = new Airport
+        var bru = new Airport
         {
             Name = "Brussels Airport", Country = "Belgium", Code = "BRU",
             FlightAirports = new List<FlightAirport>()
         };
-        Airport iga = new Airport
+        var iga = new Airport
         {
             Name = "Istanbul Airport", Country = "Turkey", Code = "IGA",
             FlightAirports = new List<FlightAirport>()
         };
-        Airport dxb = new Airport
+        var dxb = new Airport
         {
             Name = "Dubai Airport", Country = "United Arab Emirates", Code = "DXB",
             FlightAirports = new List<FlightAirport>()
         };
-        Airport anr = new Airport
+        var anr = new Airport
         {
             Name = "Antwerpen Airport", Country = "Belgium", Code = "ANR",
             FlightAirports = new List<FlightAirport>()
         };
 
-        Flight flight1 = new Flight
+        var flight1 = new Flight
         {
             Pilot = arda, DepartureDateTime = new DateTime(2024, 9, 26, 8, 0, 0), Duration = 1.5,
             Type = FlightType.Domestic, FlightAirports = new List<FlightAirport>()
         };
-        Flight flight2 = new Flight
+        var flight2 = new Flight
         {
             Pilot = bradpitt, DepartureDateTime = new DateTime(2024, 9, 27, 9, 0, 0), Duration = 2.5,
             Type = FlightType.International, FlightAirports = new List<FlightAirport>()
         };
-        Flight flight3 = new Flight
+        var flight3 = new Flight
         {
             Pilot = eray, DepartureDateTime = new DateTime(2024, 9, 28, 10, 0, 0), Duration = 3.5,
             Type = FlightType.Private, FlightAirports = new List<FlightAirport>()
         };
-        Flight flight4 = new Flight
+        var flight4 = new Flight
         {
             Pilot = walid, DepartureDateTime = new DateTime(2024, 9, 28, 11, 0, 0), Duration = 3.5,
             Type = FlightType.International, FlightAirports = new List<FlightAirport>()
         };
-        Flight flight5 = new Flight
+        var flight5 = new Flight
         {
             Pilot = john, DepartureDateTime = new DateTime(2024, 9, 29, 12, 0, 0), Duration = 3.25,
             Type = FlightType.International, FlightAirports = new List<FlightAirport>()
@@ -122,13 +124,17 @@ public class DataSeeder
 
         // Accounts
         var accountEray = _context.Users.SingleOrDefault(u => u.UserName == "eray@kdg.be");
+        var accountJohn = _context.Users.SingleOrDefault(u => u.UserName == "john@kdg.be");
+        var accountMike = _context.Users.SingleOrDefault(u => u.UserName == "mike@kdg.be");
+
+
         flight1.User = accountEray;
         flight2.User = accountEray;
-        flight3.User = accountEray;
-        flight4.User = accountEray;
-        flight5.User = accountEray;
-        
-        
+        flight3.User = accountJohn;
+        flight4.User = accountJohn;
+        flight5.User = accountMike;
+
+
         _context.Airports.AddRange(bru, iga, dxb, anr);
         _context.Flights.AddRange(flight1, flight2, flight3, flight4, flight5);
         _context.Pilots.AddRange(eray, bradpitt, arda, walid, john);

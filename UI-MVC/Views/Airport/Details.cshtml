@@ -1,7 +1,10 @@
-﻿@model Airport
+﻿@inject SignInManager<IdentityUser> SignInManager
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model Airport
 
 @{
-    ViewBag.Title = "Airport " + @Model.AirportId;
+    ViewBag.Title = "Airport " + Model.AirportId;
     Layout = "_Layout";
 }
 <body>
@@ -36,17 +39,24 @@
     </table>
 </div>
 
-<div class="container">
-    <form id="flightForm">
-        <select id="flightSelect">
-        </select>
-        <select id="airportRole">
-            <option value="0">Departure</option>
-            <option value="1">Arrival</option>
-        </select>
-        <button id="addFlight" type="submit">Add Flight</button>
-    </form>
-</div>
+@if (User.Identity?.IsAuthenticated ?? false)
+{
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <div class="container">
+            <form id="flightForm">
+                <select id="flightSelect">
+                </select>
+                <select id="airportRole">
+                    <option value="0">Departure</option>
+                    <option value="1">Arrival</option>
+                </select>
+                <button id="addFlight" type="submit">Add Flight</button>
+            </form>
+        </div>
+    }
+}
+
 </body>
 
 @section Scripts

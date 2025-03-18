@@ -1,5 +1,4 @@
-﻿using System.Security.Claims;
-using Microsoft.AspNetCore.Authentication;
+﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,8 +6,8 @@ namespace FlightManagement.UI.MVC.Controllers;
 
 public class UserController : Controller
 {
-    private readonly UserManager<IdentityUser> _userManager;
     private readonly SignInManager<IdentityUser> _signInManager;
+    private readonly UserManager<IdentityUser> _userManager;
 
     public UserController(UserManager<IdentityUser> userManager, SignInManager<IdentityUser> signInManager)
     {
@@ -28,27 +27,26 @@ public class UserController : Controller
         if (submit == "register")
         {
             var user = new IdentityUser(account);
-            
+
             var createdUser = await _userManager.CreateAsync(user, password);
-            
         }
 
-        
-            /*var claims = new List<Claim>() {
-                new Claim(ClaimTypes.Name, username)
-            };
-            var userIdentity = new ClaimsIdentity(claims, "Cookies");
-            var userPrincipal = new ClaimsPrincipal(userIdentity);
-            await this.HttpContext.SignInAsync(userPrincipal);
-            return RedirectToAction("Index", "Home");*/
-            
-            var result = await _signInManager.PasswordSignInAsync(account, password, false, false);
-            return View();
+
+        /*var claims = new List<Claim>() {
+            new Claim(ClaimTypes.Name, username)
+        };
+        var userIdentity = new ClaimsIdentity(claims, "Cookies");
+        var userPrincipal = new ClaimsPrincipal(userIdentity);
+        await this.HttpContext.SignInAsync(userPrincipal);
+        return RedirectToAction("Index", "Home");*/
+
+        var result = await _signInManager.PasswordSignInAsync(account, password, false, false);
+        return View();
     }
 
-        public async Task<IActionResult> LogOut()
-        {
-            await this.HttpContext.SignOutAsync();
-            return RedirectToAction("Index", "Home");
-        }
+    public async Task<IActionResult> LogOut()
+    {
+        await HttpContext.SignOutAsync();
+        return RedirectToAction("Index", "Home");
     }
+}

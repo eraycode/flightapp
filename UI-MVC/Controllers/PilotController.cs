@@ -1,5 +1,4 @@
-﻿using FlightManagement.BL;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 
 namespace FlightManagement.UI.MVC.Controllers;
 

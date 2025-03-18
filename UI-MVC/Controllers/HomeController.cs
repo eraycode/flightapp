@@ -1,6 +1,6 @@
 using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
 using FlightManagement.UI.MVC.Models;
+using Microsoft.AspNetCore.Mvc;
 
 namespace FlightManagement.UI.MVC.Controllers;
 

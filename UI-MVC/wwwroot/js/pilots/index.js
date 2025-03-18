@@ -9,6 +9,8 @@ async function getPilots() {
         tablebody.innerHTML = ''
 
         const pilots = await response.json();
+        console.log(pilots);
+        console.log(pilots[0]);
         for (const pilot of pilots) {
             tablebody.innerHTML += `
                 <tr>

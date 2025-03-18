@@ -1,4 +1,5 @@
 ﻿using FlightManagement.BL.Domain;
+using Microsoft.AspNetCore.Identity;
 
 namespace FlightManagement.BL;
 
@@ -24,4 +25,7 @@ public interface IManager
     public Pilot GetPilotById(int pilotId);
     public Pilot AddPilot(string name, int age, decimal? flightHours);
     public IEnumerable<Flight> GetAvailableFlightsForAirport(int airportId);
+
+    public IdentityUser GetUser(string userName);
+    public void UpdateFlight(Flight flight);
 }

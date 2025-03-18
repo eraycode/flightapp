@@ -22,9 +22,12 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Flight" asp-action="Index">Home</a>
                     </li>
-                    <li>
-                        <a class="nav-link" asp-controller="Flight" asp-action="Add">Add Flight</a>
-                    </li>
+                    @if (User.Identity?.IsAuthenticated ?? false)
+                    {
+                        <li>
+                            <a class="nav-link" asp-controller="Flight" asp-action="Add">Add Flight</a>
+                        </li>
+                    }
                     <li>
                         <a class="nav-link" asp-controller="Pilot" asp-action="Index">All Pilots</a>
                     </li>
@@ -48,6 +51,6 @@
 <script src="~/lib/jquery/dist/jquery.min.js"></script>
 <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 <script src="~/js/site.js" asp-append-version="true"></script>
-@await RenderSectionAsync("Scripts", required: false)
+@await RenderSectionAsync("Scripts", false)
 </body>
 </html>
