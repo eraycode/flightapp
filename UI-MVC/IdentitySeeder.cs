@@ -44,6 +44,7 @@ public class IdentitySeeder
             if (await _userManager.FindByEmailAsync(users[i].Email) == null)
             {
                 var result = await _userManager.CreateAsync(users[i], "Test123!");
+                await _userManager.AddToRoleAsync(users[i], "User");
             }
     }
 }

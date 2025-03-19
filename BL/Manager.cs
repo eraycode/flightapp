@@ -124,9 +124,9 @@ public class Manager : IManager
         return _repo.ReadAirportsOfFlight(flightId);
     }
 
-    public IdentityUser GetUser(string userName)
+    public IdentityUser GetMaintainer(string maintainerName)
     {
-        return _repo.ReadUser(userName);
+        return _repo.ReadMaintainer(maintainerName);
     }
 
     public void UpdateFlight(Flight flight)

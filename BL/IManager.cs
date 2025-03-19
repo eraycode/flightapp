@@ -26,6 +26,6 @@ public interface IManager
     public Pilot AddPilot(string name, int age, decimal? flightHours);
     public IEnumerable<Flight> GetAvailableFlightsForAirport(int airportId);
 
-    public IdentityUser GetUser(string userName);
+    public IdentityUser GetMaintainer(string maintainerName);
     public void UpdateFlight(Flight flight);
 }

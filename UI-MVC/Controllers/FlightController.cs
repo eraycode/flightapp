@@ -61,7 +61,7 @@ public class FlightController : Controller
 
         var createdFlight = _flightManager.AddFlight(selectedPilot, newFlightViewModel.FlightType,
             newFlightViewModel.DepartureDateTime, newFlightViewModel.Duration);
-        createdFlight.User = _flightManager.GetUser(User.Identity?.Name);
+        createdFlight.Maintainer = _flightManager.GetMaintainer(User.Identity?.Name);
         _flightManager.UpdateFlight(createdFlight);
 
         return RedirectToAction("Details", "Flight", new { id = createdFlight.FlightId });

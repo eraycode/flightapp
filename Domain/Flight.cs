@@ -17,7 +17,7 @@ public class Flight : IValidatableObject
 
     [Required] public FlightType Type { get; set; }
 
-    public IdentityUser User { get; set; }
+    public IdentityUser Maintainer { get; set; }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {

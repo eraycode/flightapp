@@ -128,11 +128,11 @@ public class DataSeeder
         var accountMike = _context.Users.SingleOrDefault(u => u.UserName == "mike@kdg.be");
 
 
-        flight1.User = accountEray;
-        flight2.User = accountEray;
-        flight3.User = accountJohn;
-        flight4.User = accountJohn;
-        flight5.User = accountMike;
+        flight1.Maintainer = accountEray;
+        flight2.Maintainer = accountEray;
+        flight3.Maintainer = accountJohn;
+        flight4.Maintainer = accountJohn;
+        flight5.Maintainer = accountMike;
 
 
         _context.Airports.AddRange(bru, iga, dxb, anr);

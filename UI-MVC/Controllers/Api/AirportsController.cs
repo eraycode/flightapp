@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace FlightManagement.UI.MVC.Controllers.Api;
 
-[Authorize]
+
 [ApiController]
 [Route("/api/airports/")]
 public class AirportsController : ControllerBase
@@ -17,6 +17,7 @@ public class AirportsController : ControllerBase
         _manager = manager;
     }
 
+    [Authorize]
     [HttpPost("{airportId}/add-flight")]
     public ActionResult<FlightAirportDto> AddFlightToAirport(int airportId, FlightAirportDto flightAirportDto)
     {
@@ -47,7 +48,6 @@ public class AirportsController : ControllerBase
         }));
     }
 
-    [AllowAnonymous]
     [HttpGet("{airportId}/flights")]
     public IActionResult GetFlightsForAirport(int airportId)
     {

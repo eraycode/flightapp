@@ -121,7 +121,7 @@ public class InMemoryRepository : IRepository
         throw new NotImplementedException();
     }
 
-    public IdentityUser ReadUser(string userName)
+    public IdentityUser ReadMaintainer(string userName)
     {
         throw new NotImplementedException();
     }

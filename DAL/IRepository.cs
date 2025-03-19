@@ -26,6 +26,6 @@ public interface IRepository
     IEnumerable<Airport> ReadAirportsOfFlight(int flightId);
     Pilot ReadPilotById(int pilotId);
     Pilot CreatePilot(Pilot pilot);
-    public IdentityUser ReadUser(string userName);
+    public IdentityUser ReadMaintainer(string userName);
     public void UpdateFlight(Flight flight);
 }

@@ -21,7 +21,7 @@ public class EFRepository : IRepository
     public Flight ReadFlightWithAirports(int flightId)
     {
         return _context.Flights
-            .Include(f => f.User)
+            .Include(f => f.Maintainer)
             .Include(f => f.FlightAirports)
             .ThenInclude(fa => fa.Airport)
             .FirstOrDefault(f => f.FlightId == flightId);
@@ -140,7 +140,7 @@ public class EFRepository : IRepository
             .ToList();
     }
 
-    public IdentityUser ReadUser(string userName)
+    public IdentityUser ReadMaintainer(string userName)
     {
         return _context.Users.FirstOrDefault(u => u.UserName == userName);
     }

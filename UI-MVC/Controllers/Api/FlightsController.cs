@@ -20,15 +20,21 @@ public class FlightsController : ControllerBase
     [HttpPut("{flightId:int}/update-duration/{newDuration:double}")]
     public async Task<IActionResult> UpdateDuration(int flightId, double newDuration)
     {
+        if (!User.Identity.IsAuthenticated) return Unauthorized("User is not logged in");
+        
         var flight = _flightManager.GetFlightWithAirports(flightId);
         if (flight == null) return NotFound("Flight not found");
 
         var user = await _userManager.GetUserAsync(User);
-        if (user == null || flight.User?.UserName != user.UserName)
-            return Forbid("You are not authorized to update this flight");
+        if (user == null) return Forbid("You are not authorized to update this flight");
 
-        flight.Duration = newDuration;
-        _flightManager.UpdateFlight(flight);
+        if (User.IsInRole("Admin") || flight.Maintainer?.UserName == user.UserName)
+        {
+            flight.Duration = newDuration;
+            _flightManager.UpdateFlight(flight);
+        }
+            
+        
 
         return Ok("Flight duration updated successfully");
     }

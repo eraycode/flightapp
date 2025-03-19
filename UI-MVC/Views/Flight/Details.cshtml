@@ -21,29 +21,35 @@
             </td>
             <td>@Model.DepartureDateTime.ToString("dd/MM/yyyy HH:mm")</td>
         </tr>
+    <tr>
+        <td>
+            <strong>Duration</strong>
+        </td>
+    <td>
+        @if (User.Identity?.IsAuthenticated == true && User.Identity.Name == Model.Maintainer.UserName || User.IsInRole("Admin"))
+        {
+        <input class="form-control" id="durationField" type="number" step="0.01" value="@Model.Duration.ToString("F2", CultureInfo.InvariantCulture)"/>
+        } else {
+            @Model.Duration.ToString("F2", CultureInfo.InvariantCulture)
+            }
+    </td>
+    </tr>
         <tr>
-            <td>
-                <strong>Duration</strong>
-            </td>
-            <td>
-                <input class="form-control" id="durationField" type="number" step="0.01" value="@Model.Duration.ToString("F2", CultureInfo.InvariantCulture)"/>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <strong>Made By</strong>
-            </td>
-            <td>@Model.User</td>
+        <td>
+        <strong>Made By</strong>
+    </td>
+        <td>@Model.Maintainer</td>
         </tr>
     </table>
 
-    @if (User.Identity?.IsAuthenticated == true && User.Identity.Name == Model.User.UserName)
-    {
+        @if (User.Identity?.IsAuthenticated == true && User.Identity.Name == Model.Maintainer.UserName || User.IsInRole("Admin"))
+        {
         <div class="form-group">
             <button id="updateDuration" class="btn btn-primary" type="button">Update Duration</button>
+            <p>U moet inloggen tijdens de nieuwe sessie om dit te doen. Als u al ingelogd was sinds vorige sessie,
+                werkt deze functie helaas niet.</p>
         </div>
     }
-
 </div>
 
 <h2>Airports</h2>
@@ -60,22 +66,21 @@
     <tbody>
     @foreach (var flightAirport in Model.FlightAirports)
     {
-        <tr>
-            <td>@flightAirport.Role</td>
-            <td>@flightAirport.Airport.Code</td>
-            <td>@flightAirport.Airport.Name</td>
-            <td>@flightAirport.Airport.Country</td>
-            <td>
-                <a asp-controller="Airport" asp-action="Details" asp-route-id="@flightAirport.Airport.AirportId">Details</a>
-            </td>
+    <tr>
+        <td>@flightAirport.Role</td>
+        <td>@flightAirport.Airport.Code</td>
+        <td>@flightAirport.Airport.Name</td>
+        <td>@flightAirport.Airport.Country</td>
+                                   <td>
+        <a asp-controller="Airport" asp-action="Details" asp-route-id="@flightAirport.Airport.AirportId">Details</a>
+        </td>
         </tr>
-    }
+        }
     </tbody>
 </table>
 </body>
 
 @section Scripts
 {
-    <script src="~/js/flights/index.js" type="module">
-    </script>
+<script src="~/js/flights/index.js" type="module"></script>
 }
