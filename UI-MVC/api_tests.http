@@ -8,7 +8,10 @@ Accept: application/json
 ###
 GET /api/airports/${airportId.value}/add-flight
 
-###
+
+
+
+### create pilot [unauthorized]
 POST https://localhost:7110/api/pilots
 Accept: application/json
 Content-Type: application/json
@@ -18,3 +21,25 @@ Content-Type: application/json
   "age": 38,
   "flightHours": 1200
 }
+
+### create pilot [unauthorized]
+POST https://localhost:7110/api/pilots HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Will Smith",
+  "age": 38,
+  "flightHours": 1200
+}
+### Login Request
+POST https://localhost:7110/api/pilots  HTTP/1.1
+Content-Type: application/json
+Cookie: .AspNetCore.Identity.Application=CfDJ8HQfsZ2T8l1Ao7WRxY5TCP0qbMagEoZtGJ2gvTLGLTlCJqJBCF6-SAumlvI8NFvzGVKknPVsMvIlMKsJeNCpJ9qJv0ecXtcvttBzWVhanJ7tbBx1QTH-4c7AW6c8tPSe8OPjUrZzdgmD22qBwge9goEig-V7TXU3Ac9PNPnAGGPRXkc223MK3s14lZwMg2F20SH-noVn7kJuul5ofEBXA5uhhsEpIQOfril-KIy6OyVSt0geEt72NXjg7KMXMJcSx4XgvvaEd0w6HE6zhxsuUcq3m9liaQADNpi5ze1RUjR-hj6bYBF9pzXp5zzIcl47uVxz4NOaWXbVEk2HJrfazvEt5a1XDKo8Vp31x2zGz1CMX8MgYNtyf9pu9TA-FUssj4KZB09Wig2W0Es3--DfqqLDJ5UF77ysj-5S9jiGdyKXgzO09X_UyZA4S5J3IPfkVN-VV7tCRLFqwXK0uFX0at7Y5JTI5bN6I0Ylehn8OlZ2A7C6oH23h00V13qwI-u0ty08N5AwEfGSg_2TRjJRapMxuQjbcrYKgU1ap5eJQf835HpizeiyjgDKmYpLXS5-hijZt0tMbYpr6VhQzhsQ9cuHEKvqrvRqiwXQYHwUQqhqAX0zNNpMSMBT-7VHwFF8-NqeM0gHrT2Uz-cCsTjNXEzjwaQCpDi6jnk4vBl5aX5oLOUEJiQCh9TF5Me7Ot9gTtFWZomG5q7iB3pIMkrKOCTztBtsDNoz_7urxXCHUlK5rfRRpJ9nWIoeHHBxFtcPwe3dox9fZcre0houqJequE_w6x6Qy-qOSHJgqtHLy5qTiOAOpO_WnJPZwAGS-KNOEA;
+
+{
+  "name": "Will Smith",
+  "age": 38,
+  "flightHours": 1200
+}
+
