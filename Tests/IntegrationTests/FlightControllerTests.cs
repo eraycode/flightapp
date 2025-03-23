@@ -34,7 +34,7 @@ public class FlightControllerTests : IClassFixture<ExtendedWebApplicationFactory
 
         string url = $"/Flight/Add";
 
-        
+
         var formData = new Dictionary<string, string>()
         {
             { "PilotId", "1" },

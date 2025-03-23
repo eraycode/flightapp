@@ -12,9 +12,14 @@ public class AirportController : Controller
         _flightManager = flightManager;
     }
 
-    public ViewResult Details(int id)
+    public IActionResult Details(int id)
     {
         var airport = _flightManager.GetAirport(id);
+        if (airport == null)
+        {
+            return NotFound();
+        }
+
         return View(airport);
     }
 }

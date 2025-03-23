@@ -22,8 +22,8 @@ public class ExtendedWebApplicationFactoryWithMockAuth<TProgram>
     public SqliteConnection SqliteInMemoryConnection { get; private set; }
 
     // (**) use of authenticated user
-    private MockClaimSeed mockClaimSeed = new MockClaimSeed(new Claim[] {});
-    
+    private MockClaimSeed mockClaimSeed = new MockClaimSeed(new Claim[] { });
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         // (*) use of in-memory sqlite database
@@ -53,22 +53,22 @@ public class ExtendedWebApplicationFactoryWithMockAuth<TProgram>
                 options.UseSqlite(connection);
             });
         });
-        
+
         // (**) use of authenticated user
         builder.ConfigureTestServices(services =>
         {
             services.AddSingleton<IAuthenticationSchemeProvider, MockSchemeProvider>();
             services.AddScoped<MockClaimSeed>(_ => mockClaimSeed);
         });
-        
+
 
         builder.UseEnvironment("Development");
     }
-    
+
     public ExtendedWebApplicationFactoryWithMockAuth<TProgram> SetAuthenticatedUser(params Claim[] claimSeed)
     {
         mockClaimSeed = new MockClaimSeed(claimSeed);
-        
+
         return this;
     }
 
@@ -117,14 +117,14 @@ public class ExtendedWebApplicationFactoryWithMockAuth<TProgram>
         {
             if (!_claimSeed.GetSeeds().Any())
                 return Task.FromResult(AuthenticateResult.Fail("No authenticated user seeded for test!"));
-            
+
             var claimsIdentity = new ClaimsIdentity(_claimSeed.GetSeeds(), IdentityConstants.ApplicationScheme);
             var claimsPrincipal = new ClaimsPrincipal(claimsIdentity);
             var ticket = new AuthenticationTicket(claimsPrincipal, IdentityConstants.ApplicationScheme);
             return Task.FromResult(AuthenticateResult.Success(ticket));
         }
     }
-    
+
     public class MockClaimSeed
     {
         private readonly IEnumerable<Claim> _seed;

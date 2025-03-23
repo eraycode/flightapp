@@ -21,7 +21,7 @@ public class FlightsController : ControllerBase
     public async Task<IActionResult> UpdateDuration(int flightId, double newDuration)
     {
         if (!User.Identity.IsAuthenticated) return Unauthorized("User is not logged in");
-        
+
         var flight = _flightManager.GetFlightWithAirports(flightId);
         if (flight == null) return NotFound("Flight not found");
 
@@ -33,7 +33,7 @@ public class FlightsController : ControllerBase
             flight.Duration = newDuration;
             _flightManager.UpdateFlight(flight);
         }
-        
+
         return Ok("Flight duration updated successfully");
     }
 }

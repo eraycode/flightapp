@@ -32,6 +32,7 @@ Content-Type: application/json
   "age": 38,
   "flightHours": 1200
 }
+
 ### Login Request
 POST https://localhost:7110/api/pilots  HTTP/1.1
 Content-Type: application/json

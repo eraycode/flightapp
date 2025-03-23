@@ -52,7 +52,7 @@ public class CustomWebApplicationFactoryWithMockAuth<TProgram>
 
         builder.UseEnvironment("Development");
     }
-    
+
     public WebApplicationFactory<TProgram> AuthenticatedInstance(params Claim[] claimSeed)
     {
         return WithWebHostBuilder(builder =>

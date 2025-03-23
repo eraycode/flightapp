@@ -47,7 +47,7 @@ public class FlightsControllerTest : IClassFixture<ExtendedWebApplicationFactory
             .SingleOrDefault();
         Assert.Null(flight);
     }
-    
+
 
     [Fact]
     public async Task UpdateDuration_WithValidMaintainer_UpdatesFlight()
@@ -81,7 +81,7 @@ public class FlightsControllerTest : IClassFixture<ExtendedWebApplicationFactory
             Times.Once);
         Assert.Equal("Flight duration updated successfully", okResult.Value);
     }
-    
+
     [Fact]
     public async Task UpdateDuration_AsAdmin_UpdatesAnyFlight()
     {
@@ -117,6 +117,4 @@ public class FlightsControllerTest : IClassFixture<ExtendedWebApplicationFactory
             Times.Once);
         Assert.Equal("Flight duration updated successfully", okResult.Value);
     }
-
-    
 }

@@ -3,7 +3,7 @@ document.getElementById('updateDuration').addEventListener('click', async () => 
     const durationField = document.getElementById('durationField').value;
     const newDuration = parseFloat(durationField);
     console.log("flight id: " + flightId);
-    const response = await fetch('/api/flights/'+flightId+'/update-duration/'+newDuration, {
+    const response = await fetch('/api/flights/' + flightId + '/update-duration/' + newDuration, {
         method: 'PUT',
         headers: {
             'Content-Type': 'application/json'

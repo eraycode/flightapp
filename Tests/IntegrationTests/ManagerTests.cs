@@ -66,7 +66,7 @@ public class ManagerTests : IClassFixture<ExtendedWebApplicationFactoryWithMockA
         using var scope = _factory.Services.CreateScope();
         var flightManager = scope.ServiceProvider.GetRequiredService<IManager>();
         var dbCtx = scope.ServiceProvider.GetRequiredService<FlightDbContext>();
-        
+
         Flight flight = flightManager.GetFlightWithAirports(1);
 
         // Act
