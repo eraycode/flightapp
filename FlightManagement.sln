@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL", "DAL\DAL.csproj", "{8
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UI-MVC", "UI-MVC\UI-MVC.csproj", "{459AED46-238E-4D2C-80F1-7D13134B7C24}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tests", "Tests\Tests.csproj", "{B0B00C58-B825-48A0-AF2A-39D3B3E663E8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -42,5 +44,9 @@ Global
 		{459AED46-238E-4D2C-80F1-7D13134B7C24}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{459AED46-238E-4D2C-80F1-7D13134B7C24}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{459AED46-238E-4D2C-80F1-7D13134B7C24}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B0B00C58-B825-48A0-AF2A-39D3B3E663E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B0B00C58-B825-48A0-AF2A-39D3B3E663E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B0B00C58-B825-48A0-AF2A-39D3B3E663E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B0B00C58-B825-48A0-AF2A-39D3B3E663E8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

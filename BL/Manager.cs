@@ -21,7 +21,7 @@ public class Manager : IManager
 
     public Flight GetFlightWithAirports(int flightId)
     {
-        return _repo.ReadFlightWithAirports(flightId);
+        return _repo.ReadFlightWithAirportsAndPilots(flightId);
     }
 
     public IEnumerable<Flight> GetAllFlightsWithPilot()
@@ -131,6 +131,7 @@ public class Manager : IManager
 
     public void UpdateFlight(Flight flight)
     {
+        Validate(flight);
         _repo.UpdateFlight(flight);
     }
 

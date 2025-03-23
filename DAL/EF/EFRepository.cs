@@ -18,9 +18,10 @@ public class EFRepository : IRepository
         return _context.Flights.Find(flightId);
     }
 
-    public Flight ReadFlightWithAirports(int flightId)
+    public Flight ReadFlightWithAirportsAndPilots(int flightId)
     {
         return _context.Flights
+            .Include(f => f.Pilot)
             .Include(f => f.Maintainer)
             .Include(f => f.FlightAirports)
             .ThenInclude(fa => fa.Airport)

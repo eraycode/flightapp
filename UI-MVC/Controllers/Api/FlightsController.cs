@@ -33,9 +33,7 @@ public class FlightsController : ControllerBase
             flight.Duration = newDuration;
             _flightManager.UpdateFlight(flight);
         }
-            
         
-
         return Ok("Flight duration updated successfully");
     }
 }

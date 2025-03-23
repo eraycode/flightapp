@@ -47,27 +47,27 @@ public class DataSeeder
 
         var flight1 = new Flight
         {
-            Pilot = arda, DepartureDateTime = new DateTime(2024, 9, 26, 8, 0, 0), Duration = 1.5,
+            Pilot = arda, DepartureDateTime = new DateTime(2025, 9, 26, 8, 0, 0), Duration = 1.5,
             Type = FlightType.Domestic, FlightAirports = new List<FlightAirport>()
         };
         var flight2 = new Flight
         {
-            Pilot = bradpitt, DepartureDateTime = new DateTime(2024, 9, 27, 9, 0, 0), Duration = 2.5,
+            Pilot = bradpitt, DepartureDateTime = new DateTime(2025, 9, 27, 9, 0, 0), Duration = 2.5,
             Type = FlightType.International, FlightAirports = new List<FlightAirport>()
         };
         var flight3 = new Flight
         {
-            Pilot = eray, DepartureDateTime = new DateTime(2024, 9, 28, 10, 0, 0), Duration = 3.5,
+            Pilot = eray, DepartureDateTime = new DateTime(2025, 9, 28, 10, 0, 0), Duration = 3.5,
             Type = FlightType.Private, FlightAirports = new List<FlightAirport>()
         };
         var flight4 = new Flight
         {
-            Pilot = walid, DepartureDateTime = new DateTime(2024, 9, 28, 11, 0, 0), Duration = 3.5,
+            Pilot = walid, DepartureDateTime = new DateTime(2025, 9, 28, 11, 0, 0), Duration = 3.5,
             Type = FlightType.International, FlightAirports = new List<FlightAirport>()
         };
         var flight5 = new Flight
         {
-            Pilot = john, DepartureDateTime = new DateTime(2024, 9, 29, 12, 0, 0), Duration = 3.25,
+            Pilot = john, DepartureDateTime = new DateTime(2025, 9, 29, 12, 0, 0), Duration = 3.25,
             Type = FlightType.International, FlightAirports = new List<FlightAirport>()
         };
 

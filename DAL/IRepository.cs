@@ -6,7 +6,7 @@ namespace FlightManagement.DAL;
 public interface IRepository
 {
     Flight ReadFlight(int flightId);
-    Flight ReadFlightWithAirports(int flightId);
+    Flight ReadFlightWithAirportsAndPilots(int flightId);
     IEnumerable<Airport> ReadAllAirportsWithFlights();
 
     IEnumerable<Flight> ReadAllFlightsWithPilot();
