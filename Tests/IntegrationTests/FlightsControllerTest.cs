@@ -80,6 +80,7 @@ public class FlightsControllerTest : IClassFixture<ExtendedWebApplicationFactory
         flightManagerMock.Verify(m => m.UpdateFlight(It.Is<Flight>(f => f.FlightId == 1 && f.Duration.Equals(3))),
             Times.Once);
         Assert.Equal("Flight duration updated successfully", okResult.Value);
+        _factory.SetAuthenticatedUser();
     }
 
     [Fact]
@@ -116,5 +117,6 @@ public class FlightsControllerTest : IClassFixture<ExtendedWebApplicationFactory
         flightManagerMock.Verify(m => m.UpdateFlight(It.Is<Flight>(f => f.FlightId == 2 && f.Duration.Equals(4.5))),
             Times.Once);
         Assert.Equal("Flight duration updated successfully", okResult.Value);
+        _factory.SetAuthenticatedUser();
     }
 }

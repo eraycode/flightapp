@@ -39,10 +39,11 @@ public class FlightController : Controller
         return View(model);
     }
 
-    [Authorize]
+    // [Authorize]
     [HttpPost]
     public IActionResult Add(NewFlightViewModel newFlightViewModel)
     {
+        if (!User.Identity.IsAuthenticated) return Unauthorized("User is not logged in");
         if (!ModelState.IsValid)
         {
             var pilots = _flightManager.GetAllPilots();
