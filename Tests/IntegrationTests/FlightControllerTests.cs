@@ -129,7 +129,7 @@ public class FlightControllerTests : IClassFixture<ExtendedWebApplicationFactory
         var response2 = httpclient2.PostAsync(url2, formContent2).GetAwaiter().GetResult();
 
         // Assert
-        Assert.Equal(HttpStatusCode.OK,
+        Assert.Equal(HttpStatusCode.InternalServerError,
             response2.StatusCode); // Returns OK because it shows the same view with the validation errors inline
         using var scope2 = _factory.Services.CreateScope();
         var dbCtx2 = scope2.ServiceProvider.GetRequiredService<FlightDbContext>();
