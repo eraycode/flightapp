@@ -105,12 +105,14 @@ public class FlightControllerTests : IClassFixture<ExtendedWebApplicationFactory
     [Fact]
     public void Add_Flight_AsAuthorizedUser_ReturnsViewWithErrors_GivenInvalidData()
     {
+        
+        _factory.SetAuthenticatedUser();
         // Arrange
         var httpclient2 = _factory
             .SetAuthenticatedUser(
                 new Claim(ClaimTypes.Name, "eray@kdg.be")
             )
-            .CreateClient(new WebApplicationFactoryClientOptions() { AllowAutoRedirect = false });
+            .CreateClient(new WebApplicationFactoryClientOptions() { AllowAutoRedirect = true });
 
         string url2 = "/Flight/Add";
 
