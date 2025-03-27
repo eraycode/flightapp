@@ -50,20 +50,31 @@ public class FlightController : Controller
             return View(newFlightViewModel);
         }
 
-        var selectedPilot = _flightManager.GetPilotById(newFlightViewModel.PilotId);
-        if (selectedPilot == null)
+        try
         {
-            ModelState.AddModelError(nameof(newFlightViewModel.PilotId), "Invalid pilot selected");
+            var selectedPilot = _flightManager.GetPilotById(newFlightViewModel.PilotId);
+            if (selectedPilot == null)
+            {
+                ModelState.AddModelError(nameof(newFlightViewModel.PilotId), "Invalid pilot selected");
+                var pilots = _flightManager.GetAllPilots();
+                newFlightViewModel.Pilots = new SelectList(pilots, "PilotId", "Name");
+                return View(newFlightViewModel);
+            }
+
+            var createdFlight = _flightManager.AddFlight(selectedPilot, newFlightViewModel.FlightType,
+                newFlightViewModel.DepartureDateTime, newFlightViewModel.Duration);
+            createdFlight.Maintainer = _flightManager.GetMaintainer(User.Identity?.Name);
+            _flightManager.UpdateFlight(createdFlight);
+
+            return RedirectToAction("Details", "Flight", new { id = createdFlight.FlightId });
+        } 
+        catch (Exception e)
+        {
+            ModelState.AddModelError(string.Empty, e.Message);
             var pilots = _flightManager.GetAllPilots();
             newFlightViewModel.Pilots = new SelectList(pilots, "PilotId", "Name");
             return View(newFlightViewModel);
         }
-
-        var createdFlight = _flightManager.AddFlight(selectedPilot, newFlightViewModel.FlightType,
-            newFlightViewModel.DepartureDateTime, newFlightViewModel.Duration);
-        createdFlight.Maintainer = _flightManager.GetMaintainer(User.Identity?.Name);
-        _flightManager.UpdateFlight(createdFlight);
-
-        return RedirectToAction("Details", "Flight", new { id = createdFlight.FlightId });
+       
     }
 }

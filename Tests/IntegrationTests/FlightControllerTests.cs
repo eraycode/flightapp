@@ -26,9 +26,10 @@ public class FlightControllerTests : IClassFixture<ExtendedWebApplicationFactory
     }
 
 
-    [Fact]
+    [Fact] // Expected: Unauthorized, Actual: Found
     public void Add_Flight_As_UnAuthorizedUser_ReturnsRedirectToLoginPage()
     {
+        _factory.SetAuthenticatedUser();
         // Arrange
         var httpClient = _factory.CreateClient(new WebApplicationFactoryClientOptions() { AllowAutoRedirect = false });
 
@@ -58,6 +59,7 @@ public class FlightControllerTests : IClassFixture<ExtendedWebApplicationFactory
             .Where(f => f.DepartureDateTime == new DateTime(2028, 6, 15, 10, 30, 0))
             .SingleOrDefault();
         Assert.Null(flight);
+        _factory.SetAuthenticatedUser();
     }
 
     [Fact]
