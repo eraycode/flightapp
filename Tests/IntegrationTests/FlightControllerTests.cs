@@ -104,35 +104,35 @@ public class FlightControllerTests : IClassFixture<ExtendedWebApplicationFactory
     public void Add_Flight_AsAuthorizedUser_ReturnsViewWithErrors_GivenInvalidData()
     {
         // Arrange
-        var httpclient = _factory
+        var httpclient2 = _factory
             .SetAuthenticatedUser(
                 new Claim(ClaimTypes.Name, "eray@kdg.be")
             )
             .CreateClient(new WebApplicationFactoryClientOptions() { AllowAutoRedirect = false });
 
-        string url = "/Flight/Add";
+        string url2 = "/Flight/Add";
 
-        var formData = new Dictionary<string, string>()
+        var formData2 = new Dictionary<string, string>()
         {
             { "PilotId", "3" },
             { "FlightType", FlightType.Private.ToString() },
             { "DepartureDateTime", "2030-06-15T10:30:00" },
             { "Duration", "-1" } // Invalid duration
         };
-        var formContent = new FormUrlEncodedContent(formData);
+        var formContent2 = new FormUrlEncodedContent(formData2);
 
         // Act
-        var response = httpclient.PostAsync(url, formContent).GetAwaiter().GetResult();
+        var response2 = httpclient2.PostAsync(url2, formContent2).GetAwaiter().GetResult();
 
         // Assert
         Assert.Equal(HttpStatusCode.OK,
-            response.StatusCode); // Returns OK because it shows the same view with the validation errors inline
-        using var scope = _factory.Services.CreateScope();
-        var dbCtx = scope.ServiceProvider.GetRequiredService<FlightDbContext>();
-        var flight = dbCtx.Flights
+            response2.StatusCode); // Returns OK because it shows the same view with the validation errors inline
+        using var scope2 = _factory.Services.CreateScope();
+        var dbCtx2 = scope2.ServiceProvider.GetRequiredService<FlightDbContext>();
+        var flight2 = dbCtx2.Flights
             .Where(f => f.DepartureDateTime == new DateTime(2030, 6, 15, 10, 30, 0))
             .SingleOrDefault();
-        Assert.Null(flight);
+        Assert.Null(flight2);
 
         // clear auth user config
         _factory.SetAuthenticatedUser();
